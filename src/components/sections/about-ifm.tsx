@@ -55,25 +55,41 @@ const gameplayDetails = [
     number: "01",
     title: "Squad Management",
     description: "Control lineups, roles, formations, and player development as you build a club with long-term ambition.",
-    accent: "text-orange-500"
+    color: "text-orange-500",
+    iconBg: "bg-orange-500/10",
+    borderColor: "border-orange-500/20",
+    hoverBorder: "hover:border-orange-500/50",
+    glow: "hover:shadow-[0_0_30px_rgba(232,139,23,0.05)]"
   },
   {
     number: "02",
     title: "Match Competition",
     description: "Compete in league-based progression systems where strategy, performance, and preparation shape your results.",
-    accent: "text-blue-500"
+    color: "text-blue-500",
+    iconBg: "bg-blue-500/10",
+    borderColor: "border-blue-500/20",
+    hoverBorder: "hover:border-blue-500/50",
+    glow: "hover:shadow-[0_0_30px_rgba(59,130,246,0.05)]"
   },
   {
     number: "03",
     title: "Training & Growth",
     description: "Improve player performance, sharpen tactical identity, and invest in systems that compound over time.",
-    accent: "text-emerald-500"
+    color: "text-emerald-500",
+    iconBg: "bg-emerald-500/10",
+    borderColor: "border-emerald-500/20",
+    hoverBorder: "hover:border-emerald-500/50",
+    glow: "hover:shadow-[0_0_30px_rgba(16,185,129,0.05)]"
   },
   {
     number: "04",
     title: "Transfers & Market",
     description: "Strengthen your club through player movement, asset decisions, and a football-first marketplace loop.",
-    accent: "text-purple-500"
+    color: "text-purple-500",
+    iconBg: "bg-purple-500/10",
+    borderColor: "border-purple-500/20",
+    hoverBorder: "hover:border-purple-500/50",
+    glow: "hover:shadow-[0_0_30px_rgba(168,85,247,0.05)]"
   }
 ];
 
@@ -182,10 +198,18 @@ export function AboutIFM() {
             <StaggerContainer className="space-y-4">
               {gameplayDetails.map((item, idx) => (
                 <StaggerItem key={idx}>
-                  <div className="p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-sm border border-white/5 flex gap-8 items-start hover:bg-white/[0.04] hover:border-white/10 transition-all group cursor-default">
+                  <div className={cn(
+                    "p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-sm border flex gap-8 items-start transition-all duration-500 group cursor-pointer",
+                    item.borderColor,
+                    item.hoverBorder,
+                    item.glow,
+                    "hover:bg-white/[0.04]"
+                  )}>
                     <div className={cn(
-                      "size-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-all duration-500",
-                      item.accent
+                      "size-12 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-all duration-500 shadow-lg",
+                      item.iconBg,
+                      item.borderColor,
+                      item.color
                     )}>
                       <span className="text-sm font-black">{item.number}</span>
                     </div>
@@ -214,7 +238,7 @@ export function AboutIFM() {
                       data-ai-hint="football game"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="size-24 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 hover:bg-white/20 transition-all duration-500 group/play shadow-2xl">
                       <Play className="size-8 text-white fill-white ml-1 group-hover:scale-110 transition-transform" />
