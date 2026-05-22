@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { StaggerContainer, StaggerItem, Reveal } from "@/components/ui/reveal";
 
 const Tiers = [
   {
@@ -70,7 +71,7 @@ export function GenesisGallery() {
     <section className="py-24 bg-background overflow-hidden">
       <div className="container px-4 mx-auto">
         {/* Header Section */}
-        <div className="max-w-3xl mb-16 space-y-6">
+        <Reveal className="max-w-3xl mb-16 space-y-6">
           <div className="flex items-center gap-2">
              <div className="h-px w-4 bg-primary/40" />
              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/80">Genesis Access</span>
@@ -85,39 +86,41 @@ export function GenesisGallery() {
           <Button variant="outline" className="rounded-full border-white/10 bg-white/5 hover:bg-white/10 px-6 py-5 text-xs font-bold uppercase tracking-widest transition-all">
             View Genesis Details
           </Button>
-        </div>
+        </Reveal>
 
         {/* Featured Image - The Professional Box */}
-        <div className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-white/5 mb-24 group">
-          {boxImg?.imageUrl && (
-            <Image 
-              src={boxImg.imageUrl} 
-              alt="IFM Professional Box"
-              fill
-              className="object-cover group-hover:scale-105 transition-transform duration-1000"
-              data-ai-hint="futuristic crate"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
-          
-          {/* Box Labels matching screenshot */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <div className="text-center space-y-2">
-               <span className="text-5xl md:text-8xl font-headline font-bold tracking-tighter text-white/90 drop-shadow-2xl">IFM</span>
-               <div className="text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase text-white/60">Invincible</div>
-               <div className="text-[10px] md:text-xs font-bold tracking-[0.1em] uppercase text-primary">Football Manager</div>
+        <Reveal direction="up" delay={0.4}>
+          <div className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-white/5 mb-24 group">
+            {boxImg?.imageUrl && (
+              <Image 
+                src={boxImg.imageUrl} 
+                alt="IFM Professional Box"
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-1000"
+                data-ai-hint="futuristic crate"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+            
+            {/* Box Labels matching screenshot */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div className="text-center space-y-2">
+                 <span className="text-5xl md:text-8xl font-headline font-bold tracking-tighter text-white/90 drop-shadow-2xl">IFM</span>
+                 <div className="text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase text-white/60">Invincible</div>
+                 <div className="text-[10px] md:text-xs font-bold tracking-[0.1em] uppercase text-primary">Football Manager</div>
+              </div>
+            </div>
+            
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 border border-primary/40 bg-black/40 backdrop-blur-md px-6 py-2 rounded-sm text-[10px] font-bold uppercase tracking-[0.3em] text-white">
+              Professional Box
             </div>
           </div>
-          
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 border border-primary/40 bg-black/40 backdrop-blur-md px-6 py-2 rounded-sm text-[10px] font-bold uppercase tracking-[0.3em] text-white">
-            Professional Box
-          </div>
-        </div>
+        </Reveal>
 
         {/* Tier Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {Tiers.map((tier, idx) => (
-            <div 
+            <StaggerItem 
               key={idx} 
               className={`flex flex-col p-8 rounded-3xl border transition-all duration-300 ${
                 tier.isTopTier 
@@ -158,9 +161,9 @@ export function GenesisGallery() {
                   {tier.btnText}
                 </Button>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

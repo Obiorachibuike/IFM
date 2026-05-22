@@ -5,6 +5,7 @@ import { Trophy, Globe, Gem, Target, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { StaggerContainer, StaggerItem, Reveal } from "@/components/ui/reveal";
 
 const mainFeatures = [
   {
@@ -84,7 +85,7 @@ export function AboutIFM() {
 
       {/* Intro Section */}
       <section className="py-24 container px-4 mx-auto text-center">
-        <div className="max-w-3xl mx-auto space-y-6">
+        <Reveal className="max-w-3xl mx-auto space-y-6">
           <div className="flex items-center justify-center gap-2">
              <div className="h-px w-8 bg-primary/40" />
              <span className="text-[10px] font-bold uppercase tracking-widest text-primary">What is IFM</span>
@@ -96,11 +97,11 @@ export function AboutIFM() {
           <p className="text-muted-foreground text-sm font-medium">
             Football-first gameplay. A competitive ecosystem. An economy that rewards ambition.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
           {mainFeatures.map((feature, idx) => (
-            <div key={idx} className="p-8 rounded-3xl bg-[#0A0A0A] border border-white/5 hover:border-white/10 transition-colors space-y-4">
+            <StaggerItem key={idx} className="p-8 rounded-3xl bg-[#0A0A0A] border border-white/5 hover:border-white/10 transition-colors space-y-4">
               <div className="size-10 rounded-xl bg-white/5 flex items-center justify-center">
                 {feature.icon}
               </div>
@@ -108,16 +109,16 @@ export function AboutIFM() {
               <p className="text-xs text-muted-foreground leading-relaxed font-medium">
                 {feature.description}
               </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </section>
 
       {/* Gameplay Showcase Section */}
       <section className="py-24 container px-4 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <div className="space-y-12">
-            <div className="space-y-8">
+            <Reveal className="space-y-8">
               <div className="flex items-center gap-2">
                  <div className="h-px w-8 bg-primary/40" />
                  <span className="text-[10px] font-bold uppercase tracking-widest text-primary">The Game</span>
@@ -132,12 +133,12 @@ export function AboutIFM() {
               <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-widest text-[10px] px-8 py-6 shadow-[0_0_20px_rgba(232,139,23,0.3)] transition-all">
                 Learn More
               </Button>
-            </div>
+            </Reveal>
 
             {/* Feature List Cards */}
-            <div className="space-y-4">
+            <StaggerContainer className="space-y-4">
               {gameplayDetails.map((item, idx) => (
-                <div key={idx} className="p-6 rounded-3xl bg-white/5 border border-white/10 flex gap-6 items-start hover:bg-white/[0.07] transition-all group">
+                <StaggerItem key={idx} className="p-6 rounded-3xl bg-white/5 border border-white/10 flex gap-6 items-start hover:bg-white/[0.07] transition-all group">
                   <div className="size-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
                     <span className="text-[10px] font-bold text-primary/80">{item.number}</span>
                   </div>
@@ -147,13 +148,13 @@ export function AboutIFM() {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </div>
 
           <div className="relative">
-            <div className="sticky top-24">
+            <Reveal direction="left" className="sticky top-24">
               <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 group shadow-2xl">
                 {gameplayImg?.imageUrl && (
                   <Image 
@@ -171,7 +172,7 @@ export function AboutIFM() {
                    </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

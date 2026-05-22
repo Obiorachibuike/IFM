@@ -1,0 +1,97 @@
+
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import { motion, useInView, useAnimation, VariantProps } from "framer-motion";
+
+interface RevealProps {
+  children: React.ReactNode;
+  width?: "fit-content" | "100%";
+  className?: string;
+  delay?: number;
+  direction?: "up" | "down" | "left" | "right";
+  distance?: number;
+}
+
+export const Reveal = ({ 
+  children, 
+  width = "100%", 
+  className, 
+  delay = 0.2,
+  direction = "up",
+  distance = 30
+}: RevealProps) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const mainControls = useAnimation();
+
+  useEffect(() => {
+    if (isInView) {
+      mainControls.start("visible");
+    }
+  }, [isInView, mainControls]);
+
+  const variants = {
+    hidden: { 
+      opacity: 0, 
+      y: direction === "up" ? distance : direction === "down" ? -distance : 0,
+      x: direction === "left" ? distance : direction === "right" ? -distance : 0,
+    },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      x: 0,
+    },
+  };
+
+  return (
+    <div ref={ref} style={{ position: "relative", width, overflow: "visible" }} className={className}>
+      <motion.div
+        variants={variants}
+        initial="hidden"
+        animate={mainControls}
+        transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+};
+
+export const StaggerContainer = ({ children, delay = 0, className }: { children: React.ReactNode, delay?: number, className?: string }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      variants={{
+        visible: {
+          transition: {
+            staggerChildren: 0.1,
+            delayChildren: delay,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+export const StaggerItem = ({ children, className }: { children: React.ReactNode, className?: string }) => {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};

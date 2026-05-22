@@ -13,12 +13,13 @@ import { FAQ } from "@/components/sections/faq";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { Footer } from "@/components/sections/footer";
 import { useWaitlist } from "@/components/waitlist-context";
+import { Reveal } from "@/components/ui/reveal";
 
 export default function Home() {
   const { openWaitlist } = useWaitlist();
 
   return (
-    <main className="min-h-screen selection:bg-primary/30">
+    <main className="min-h-screen selection:bg-primary/30 overflow-x-hidden">
       {/* Navbar matching screenshot */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-xl border-b border-white/5">
         <div className="container px-4 mx-auto h-16 flex items-center justify-between">
@@ -61,36 +62,54 @@ export default function Home() {
       
       {/* Game Section */}
       <div id="game">
-        <AboutIFM />
+        <Reveal>
+          <AboutIFM />
+        </Reveal>
       </div>
 
       {/* Genesis Section */}
       <div id="genesis">
-        <GenesisGallery />
+        <Reveal>
+          <GenesisGallery />
+        </Reveal>
       </div>
 
       {/* Economy Section */}
       <div id="economy">
-        <EconomyDashboard />
+        <Reveal>
+          <EconomyDashboard />
+        </Reveal>
       </div>
 
       {/* Competition Section */}
-      <Competition />
+      <Reveal>
+        <Competition />
+      </Reveal>
 
       {/* Mobile App Section */}
-      <GetApp />
+      <Reveal>
+        <GetApp />
+      </Reveal>
 
       {/* Vision Section */}
-      <VisionSection />
+      <Reveal>
+        <VisionSection />
+      </Reveal>
 
       {/* FAQ Section */}
-      <FAQ />
+      <Reveal>
+        <FAQ />
+      </Reveal>
 
       {/* Final CTA Section */}
-      <FinalCTA />
+      <Reveal>
+        <FinalCTA />
+      </Reveal>
 
-      {/* Club Architect Section - Kept as extra feature */}
-      <ClubArchitect />
+      {/* Club Architect Section */}
+      <Reveal>
+        <ClubArchitect />
+      </Reveal>
       
       <Footer />
     </main>
