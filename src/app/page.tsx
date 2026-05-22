@@ -6,6 +6,7 @@ import { EconomyDashboard } from "@/components/sections/economy";
 import { GenesisGallery } from "@/components/sections/gallery";
 import { Competition } from "@/components/sections/competition";
 import { GetApp } from "@/components/sections/get-app";
+import { VisionSection } from "@/components/sections/vision";
 import { Roadmap } from "@/components/sections/roadmap";
 import { Footer } from "@/components/sections/footer";
 
@@ -67,6 +68,8 @@ export default function Home() {
 
       {/* Mobile App Section */}
       <GetApp />
+
+      <VisionSection />
 
       <ClubArchitect />
       <Roadmap />
