@@ -7,7 +7,8 @@ import { GenesisGallery } from "@/components/sections/gallery";
 import { Competition } from "@/components/sections/competition";
 import { GetApp } from "@/components/sections/get-app";
 import { VisionSection } from "@/components/sections/vision";
-import { Roadmap } from "@/components/sections/roadmap";
+import { FAQ } from "@/components/sections/faq";
+import { FinalCTA } from "@/components/sections/final-cta";
 import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
@@ -31,7 +32,6 @@ export default function Home() {
             <a href="#game" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Game</a>
             <a href="#genesis" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Genesis</a>
             <a href="#economy" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Token</a>
-            <a href="#competition" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Leagues</a>
             <a href="#" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">About</a>
           </div>
 
@@ -69,10 +69,18 @@ export default function Home() {
       {/* Mobile App Section */}
       <GetApp />
 
+      {/* Vision Section */}
       <VisionSection />
 
+      {/* FAQ Section */}
+      <FAQ />
+
+      {/* Final CTA Section */}
+      <FinalCTA />
+
+      {/* Club Architect Section - Kept as extra feature */}
       <ClubArchitect />
-      <Roadmap />
+      
       <Footer />
     </main>
   );
