@@ -42,6 +42,12 @@
       "description": "Cinematic IFM Professional Box crate in a dark environment",
       "imageUrl": "https://picsum.photos/seed/professionalbox/1200/800",
       "imageHint": "futuristic crate"
+    },
+    {
+      "id": "token-visual",
+      "description": "Cinematic blue IFM tokens in a stadium setting",
+      "imageUrl": "https://picsum.photos/seed/ifmtoken/1200/800",
+      "imageHint": "blue coins"
     }
   ]
 }
