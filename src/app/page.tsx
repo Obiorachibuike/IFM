@@ -5,6 +5,7 @@ import { ClubArchitect } from "@/components/sections/club-architect";
 import { EconomyDashboard } from "@/components/sections/economy";
 import { GenesisGallery } from "@/components/sections/gallery";
 import { Competition } from "@/components/sections/competition";
+import { GetApp } from "@/components/sections/get-app";
 import { Roadmap } from "@/components/sections/roadmap";
 import { Footer } from "@/components/sections/footer";
 
@@ -51,18 +52,21 @@ export default function Home() {
         <AboutIFM />
       </div>
 
-      {/* Genesis Section moved here */}
+      {/* Genesis Section */}
       <div id="genesis">
         <GenesisGallery />
       </div>
 
-      {/* Economy Section moved after Genesis */}
+      {/* Economy Section */}
       <div id="economy">
         <EconomyDashboard />
       </div>
 
       {/* Competition Section */}
       <Competition />
+
+      {/* Mobile App Section */}
+      <GetApp />
 
       <ClubArchitect />
       <Roadmap />
