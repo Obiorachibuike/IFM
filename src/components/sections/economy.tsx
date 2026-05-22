@@ -1,4 +1,3 @@
-
 "use client";
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -46,7 +45,7 @@ export function EconomyDashboard() {
               <div className="space-y-4">
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">IFM Token</span>
                 <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
-                  The engine of the ecosystem.
+                  The <span className="text-gradient-primary">engine of the ecosystem.</span>
                 </h2>
                 <p className="text-white/40 text-sm leading-relaxed max-w-md font-medium">
                   Powers transfers, upgrades, competitions, marketplace activity, and the wider platform economic loop without drowning users in jargon.
@@ -57,7 +56,7 @@ export function EconomyDashboard() {
               <div className="p-8 rounded-2xl bg-[#0F0F0F] border border-white/5 space-y-1">
                 <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/40">Total Supply</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-headline font-bold text-primary">10B</span>
+                  <span className="text-5xl font-headline font-bold text-gradient-primary">10B</span>
                 </div>
                 <p className="text-[10px] text-white/20 font-bold uppercase tracking-wider pt-1">IFM token supply</p>
               </div>
@@ -89,7 +88,7 @@ export function EconomyDashboard() {
                 <div className="h-px w-8 bg-primary/40" />
               </div>
               <h2 className="text-4xl font-headline font-bold leading-tight">
-                Every action inside IFM is<br />powered by the token.
+                Every action inside IFM is<br /><span className="text-gradient">powered by the token.</span>
               </h2>
             </div>
 

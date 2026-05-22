@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Trophy, Globe, Gem, Target, Play } from "lucide-react";
@@ -92,7 +91,7 @@ export function AboutIFM() {
              <div className="h-px w-8 bg-primary/40" />
           </div>
           <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
-            A football manager brand with a <span className="text-primary">real ownership layer.</span>
+            A football manager brand with a <span className="text-gradient-primary">real ownership layer.</span>
           </h2>
           <p className="text-muted-foreground text-sm font-medium">
             Football-first gameplay. A competitive ecosystem. An economy that rewards ambition.
@@ -125,7 +124,7 @@ export function AboutIFM() {
                  <div className="h-px w-8 bg-primary/40" />
               </div>
               <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
-                Football-first gameplay at the <span className="text-[hsl(var(--brand-blue))]">core of the platform.</span>
+                Football-first gameplay at the <span className="text-gradient-blue">core of the platform.</span>
               </h2>
               <p className="text-white/60 text-sm leading-relaxed font-medium max-w-lg">
                 Visitors should leave with no doubt that IFM is a football manager experience built around squad building, matches, progression, tactics, and long-term club growth.

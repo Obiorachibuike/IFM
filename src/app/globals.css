@@ -50,6 +50,10 @@
   @apply bg-clip-text text-transparent bg-gradient-to-r from-[#E88B17] to-[#B82B14];
 }
 
+.text-gradient-blue {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#3B82F6] to-[#60A5FA];
+}
+
 .glow-orange {
   box-shadow: 0 0 30px rgba(232, 139, 23, 0.15);
 }

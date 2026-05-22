@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -8,7 +7,6 @@ import Image from "next/image";
 import { useWaitlist } from "@/components/waitlist-context";
 
 export function Hero() {
-  const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
   const { openWaitlist } = useWaitlist();
 
   return (
@@ -40,9 +38,9 @@ export function Hero() {
 
           {/* Heading */}
           <h1 className="text-5xl md:text-7xl font-headline font-bold leading-[1.1] tracking-tight text-white">
-            Build Your Club.<br />
-            <span className="text-primary">Compete Globally.</span><br />
-            Own Your Legacy.
+            <span className="text-gradient">Build Your Club.</span><br />
+            <span className="text-gradient-primary">Compete Globally.</span><br />
+            <span className="text-gradient">Own Your Legacy.</span>
           </h1>
 
           {/* Description */}
@@ -75,7 +73,7 @@ export function Hero() {
               { label: "Football-First", value: "1st" },
             ].map((stat, i) => (
               <div key={i} className="bg-white/5 border border-white/10 backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-1">
-                <span className="text-2xl font-headline font-bold text-white">{stat.value}</span>
+                <span className="text-2xl font-headline font-bold text-white text-gradient">{stat.value}</span>
                 <span className="text-[10px] uppercase tracking-wider text-white/40 font-bold">{stat.label}</span>
               </div>
             ))}

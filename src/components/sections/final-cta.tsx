@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -30,7 +29,8 @@ export function FinalCTA() {
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/60">Early Access</span>
             </div>
             <h2 className="text-4xl md:text-6xl font-headline font-bold leading-tight max-w-2xl">
-              This is more than a game. <span className="text-primary">This is your football empire.</span>
+              This is more than a game. <br />
+              <span className="text-gradient-primary">This is your football empire.</span>
             </h2>
             <p className="text-white/60 text-sm md:text-base font-medium max-w-xl leading-relaxed">
               Join the IFM waitlist, explore Genesis access, follow ecosystem development, and position yourself before the platform fully opens.
