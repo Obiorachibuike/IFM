@@ -42,15 +42,22 @@ export default function Home() {
       </nav>
 
       <Hero />
+      
+      {/* Game Section */}
       <div id="game">
         <AboutIFM />
       </div>
-      <div id="economy">
-        <EconomyDashboard />
-      </div>
+
+      {/* Genesis Section moved here */}
       <div id="genesis">
         <GenesisGallery />
       </div>
+
+      {/* Economy Section moved after Genesis */}
+      <div id="economy">
+        <EconomyDashboard />
+      </div>
+
       <ClubArchitect />
       <Roadmap />
       <Footer />
