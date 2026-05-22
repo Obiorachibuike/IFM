@@ -48,6 +48,12 @@
       "description": "Cinematic blue IFM tokens in a stadium setting",
       "imageUrl": "https://picsum.photos/seed/ifmtoken/1200/800",
       "imageHint": "blue coins"
+    },
+    {
+      "id": "competition-bg",
+      "description": "Cinematic football match atmosphere with players in motion",
+      "imageUrl": "https://picsum.photos/seed/competition/800/800",
+      "imageHint": "football match"
     }
   ]
 }
