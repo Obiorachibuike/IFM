@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Reveal } from "@/components/ui/reveal";
 
 const faqs = [
   {
@@ -35,29 +36,29 @@ export function FAQ() {
   return (
     <section className="py-24 bg-background">
       <div className="container px-4 mx-auto max-w-4xl">
-        <div className="text-center mb-16 space-y-4">
-          <div className="flex items-center justify-center gap-2">
-            <div className="h-px w-4 bg-primary/40" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">FAQ</span>
-            <div className="h-px w-4 bg-primary/40" />
+        <Reveal className="text-center mb-16 space-y-6">
+          <div className="flex items-center justify-center gap-3">
+            <div className="h-[1px] w-6 bg-primary/40" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60">FAQ</span>
+            <div className="h-[1px] w-6 bg-primary/40" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-headline font-bold">Questions, answered.</h2>
-          <p className="text-white/40 text-sm font-medium">
+          <h2 className="text-4xl md:text-5xl font-headline font-bold text-white">Questions, answered.</h2>
+          <p className="text-white/40 text-sm md:text-base font-medium">
             Everything you need to know about IFM, Genesis, and the ecosystem.
           </p>
-        </div>
+        </Reveal>
 
         <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, index) => (
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="border border-white/5 bg-[#0A0A0A] rounded-2xl px-6 transition-all data-[state=open]:border-primary/20"
+              className="border border-white/5 bg-[#0A0A0A] rounded-2xl px-8 transition-all data-[state=open]:border-primary/20"
             >
-              <AccordionTrigger className="hover:no-underline py-6 text-sm md:text-base font-bold text-white/90 text-left">
+              <AccordionTrigger className="hover:no-underline py-8 text-sm md:text-base font-bold text-white/90 text-left">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-white/50 text-sm pb-6 leading-relaxed">
+              <AccordionContent className="text-white/50 text-sm pb-8 leading-relaxed font-medium">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>
