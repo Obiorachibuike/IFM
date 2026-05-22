@@ -1,31 +1,52 @@
 "use client";
 
-import { Trophy, Globe, Gem, Target, Play } from "lucide-react";
+import { Trophy, Globe, Gem, Target, Play, Shield, Zap, TrendingUp, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { StaggerContainer, StaggerItem, Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
 
 const mainFeatures = [
   {
-    icon: <Target className="size-5 text-white" />,
+    icon: <Target className="size-6" />,
     title: "Football Manager Game",
-    description: "Build your squad, shape tactics, develop talent, and compete across a long-term football management ecosystem."
+    description: "Build your squad, shape tactics, develop talent, and compete across a long-term football management ecosystem.",
+    color: "text-orange-500",
+    iconBg: "bg-orange-500/10",
+    borderColor: "border-orange-500/20",
+    hoverBorder: "hover:border-orange-500/50",
+    glow: "hover:shadow-[0_0_40px_rgba(232,139,23,0.1)]"
   },
   {
-    icon: <Trophy className="size-5 text-white" />,
+    icon: <Shield className="size-6" />,
     title: "Digital Ownership",
-    description: "Players, assets, and progression systems are designed to create real value and persistent engagement across the platform."
+    description: "Players, assets, and progression systems are designed to create real value and persistent engagement across the platform.",
+    color: "text-blue-500",
+    iconBg: "bg-blue-500/10",
+    borderColor: "border-blue-500/20",
+    hoverBorder: "hover:border-blue-500/50",
+    glow: "hover:shadow-[0_0_40px_rgba(59,130,246,0.1)]"
   },
   {
-    icon: <Globe className="size-5 text-white" />,
+    icon: <TrendingUp className="size-6" />,
     title: "Competitive Leagues",
-    description: "Rise through divisions, chase rewards, strengthen your club, and compete for status in a global manager economy."
+    description: "Rise through divisions, chase rewards, strengthen your club, and compete for status in a global manager economy.",
+    color: "text-emerald-500",
+    iconBg: "bg-emerald-500/10",
+    borderColor: "border-emerald-500/20",
+    hoverBorder: "hover:border-emerald-500/50",
+    glow: "hover:shadow-[0_0_40px_rgba(16,185,129,0.1)]"
   },
   {
-    icon: <Gem className="size-5 text-white" />,
+    icon: <Zap className="size-6" />,
     title: "IFM Economy",
-    description: "The IFM token powers transfers, upgrades, marketplace activity, competitions, and the wider economic loop."
+    description: "The IFM token powers transfers, upgrades, marketplace activity, competitions, and the wider economic loop.",
+    color: "text-purple-500",
+    iconBg: "bg-purple-500/10",
+    borderColor: "border-purple-500/20",
+    hoverBorder: "hover:border-purple-500/50",
+    glow: "hover:shadow-[0_0_40px_rgba(168,85,247,0.1)]"
   }
 ];
 
@@ -33,22 +54,26 @@ const gameplayDetails = [
   {
     number: "01",
     title: "Squad Management",
-    description: "Control lineups, roles, formations, and player development as you build a club with long-term ambition."
+    description: "Control lineups, roles, formations, and player development as you build a club with long-term ambition.",
+    accent: "text-orange-500"
   },
   {
     number: "02",
     title: "Match Competition",
-    description: "Compete in league-based progression systems where strategy, performance, and preparation shape your results."
+    description: "Compete in league-based progression systems where strategy, performance, and preparation shape your results.",
+    accent: "text-blue-500"
   },
   {
     number: "03",
     title: "Training & Growth",
-    description: "Improve player performance, sharpen tactical identity, and invest in systems that compound over time."
+    description: "Improve player performance, sharpen tactical identity, and invest in systems that compound over time.",
+    accent: "text-emerald-500"
   },
   {
     number: "04",
     title: "Transfers & Market",
-    description: "Strengthen your club through player movement, asset decisions, and a football-first marketplace loop."
+    description: "Strengthen your club through player movement, asset decisions, and a football-first marketplace loop.",
+    accent: "text-purple-500"
   }
 ];
 
@@ -58,7 +83,7 @@ export function AboutIFM() {
   return (
     <div className="relative">
       {/* Ticker Section */}
-      <div className="py-6 border-y border-white/5 overflow-hidden bg-black/20">
+      <div className="py-6 border-y border-white/5 overflow-hidden bg-black/20 backdrop-blur-sm">
         <div className="flex animate-marquee whitespace-nowrap gap-12 items-center">
           {[...Array(3)].map((_, i) => (
             <div key={i} className="flex gap-12 items-center">
@@ -83,69 +108,93 @@ export function AboutIFM() {
       </div>
 
       {/* Intro Section */}
-      <section className="py-24 container px-4 mx-auto text-center">
-        <Reveal className="max-w-3xl mx-auto space-y-6">
-          <div className="flex items-center justify-center gap-2">
-             <div className="h-px w-8 bg-primary/40" />
-             <span className="text-[10px] font-bold uppercase tracking-widest text-primary">What is IFM</span>
-             <div className="h-px w-8 bg-primary/40" />
+      <section className="py-32 container px-4 mx-auto text-center">
+        <Reveal className="max-w-3xl mx-auto space-y-8">
+          <div className="flex items-center justify-center gap-3">
+             <div className="h-px w-10 bg-primary/40" />
+             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Core Foundation</span>
+             <div className="h-px w-10 bg-primary/40" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
-            A football manager brand with a <span className="text-gradient-primary">real ownership layer.</span>
+          <h2 className="text-5xl md:text-7xl font-headline font-bold leading-[1.1] text-white">
+            A football manager brand with a <br />
+            <span className="text-gradient-primary">real ownership layer.</span>
           </h2>
-          <p className="text-muted-foreground text-sm font-medium">
-            Football-first gameplay. A competitive ecosystem. An economy that rewards ambition.
+          <p className="text-white/40 text-lg font-medium max-w-2xl mx-auto leading-relaxed">
+            Football-first gameplay. A competitive ecosystem. <br />
+            An economy that rewards management ambition.
           </p>
         </Reveal>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 text-left">
           {mainFeatures.map((feature, idx) => (
-            <StaggerItem key={idx} className="p-8 rounded-3xl bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 hover:border-white/10 transition-colors space-y-4">
-              <div className="size-10 rounded-xl bg-white/5 flex items-center justify-center">
-                {feature.icon}
+            <StaggerItem key={idx}>
+              <div className={cn(
+                "group relative p-10 rounded-[2.5rem] bg-[#0A0A0A]/60 backdrop-blur-md border transition-all duration-500 cursor-pointer h-full",
+                feature.borderColor,
+                feature.hoverBorder,
+                feature.glow
+              )}>
+                <div className="space-y-8 relative z-10">
+                  <div className={cn(
+                    "size-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-500 border border-white/5",
+                    feature.iconBg,
+                    feature.color
+                  )}>
+                    {feature.icon}
+                  </div>
+                  <div className="space-y-4">
+                    <h4 className="font-headline font-bold text-2xl text-white tracking-tight">{feature.title}</h4>
+                    <p className="text-sm text-white/40 leading-relaxed font-medium">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+                {/* Subtle inner gradient */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2.5rem] bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none" />
               </div>
-              <h4 className="font-headline font-bold text-lg text-white">{feature.title}</h4>
-              <p className="text-xs text-muted-foreground leading-relaxed font-medium">
-                {feature.description}
-              </p>
             </StaggerItem>
           ))}
         </StaggerContainer>
       </section>
 
       {/* Gameplay Showcase Section */}
-      <section className="py-24 container px-4 mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <section className="py-32 container px-4 mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
           <div className="space-y-12">
             <Reveal className="space-y-8">
-              <div className="flex items-center gap-2">
-                 <div className="h-px w-8 bg-primary/40" />
-                 <span className="text-[10px] font-bold uppercase tracking-widest text-primary">The Game</span>
-                 <div className="h-px w-8 bg-primary/40" />
+              <div className="flex items-center gap-3">
+                 <div className="h-px w-10 bg-primary/40" />
+                 <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">The Game</span>
+                 <div className="h-px w-10 bg-primary/40" />
               </div>
-              <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
+              <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight text-white">
                 Football-first gameplay at the <span className="text-gradient-blue">core of the platform.</span>
               </h2>
-              <p className="text-white/60 text-sm leading-relaxed font-medium max-w-lg">
-                Visitors should leave with no doubt that IFM is a football manager experience built around squad building, matches, progression, tactics, and long-term club growth.
+              <p className="text-white/40 text-lg leading-relaxed font-medium max-w-lg">
+                IFM is a management experience built around squad building, progression, tactics, and long-term club growth.
               </p>
-              <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-widest text-[10px] px-8 py-6 shadow-[0_0_20px_rgba(232,139,23,0.3)] transition-all">
-                Learn More
+              <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-[0.2em] text-[11px] px-10 py-7 shadow-[0_0_40px_rgba(232,139,23,0.3)] transition-all hover:scale-105 active:scale-95">
+                Learn More <ChevronRight className="ml-2 size-4" />
               </Button>
             </Reveal>
 
             {/* Feature List Cards */}
             <StaggerContainer className="space-y-4">
               {gameplayDetails.map((item, idx) => (
-                <StaggerItem key={idx} className="p-6 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10 flex gap-6 items-start hover:bg-white/[0.07] transition-all group">
-                  <div className="size-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
-                    <span className="text-[10px] font-bold text-primary/80">{item.number}</span>
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="font-headline font-bold text-white">{item.title}</h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed font-medium">
-                      {item.description}
-                    </p>
+                <StaggerItem key={idx}>
+                  <div className="p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-sm border border-white/5 flex gap-8 items-start hover:bg-white/[0.04] hover:border-white/10 transition-all group cursor-default">
+                    <div className={cn(
+                      "size-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-all duration-500",
+                      item.accent
+                    )}>
+                      <span className="text-sm font-black">{item.number}</span>
+                    </div>
+                    <div className="space-y-2">
+                      <h4 className="font-headline font-bold text-xl text-white tracking-tight">{item.title}</h4>
+                      <p className="text-sm text-white/40 leading-relaxed font-medium">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
                 </StaggerItem>
               ))}
@@ -153,23 +202,28 @@ export function AboutIFM() {
           </div>
 
           <div className="relative">
-            <Reveal direction="left" className="sticky top-24">
-              <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 group shadow-2xl">
-                {gameplayImg?.imageUrl && (
-                  <Image 
-                    src={gameplayImg.imageUrl} 
-                    alt="Gameplay" 
-                    fill 
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    data-ai-hint="football game"
-                  />
-                )}
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                   <div className="size-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-                     <Play className="size-6 text-white fill-white ml-1" />
-                   </div>
+            <Reveal direction="left" className="sticky top-32">
+              <div className="relative group">
+                <div className="relative aspect-[16/10] rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.5)]">
+                  {gameplayImg?.imageUrl && (
+                    <Image 
+                      src={gameplayImg.imageUrl} 
+                      alt="Gameplay" 
+                      fill 
+                      className="object-cover group-hover:scale-110 transition-transform duration-[4s]"
+                      data-ai-hint="football game"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="size-24 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 hover:bg-white/20 transition-all duration-500 group/play shadow-2xl">
+                      <Play className="size-8 text-white fill-white ml-1 group-hover:scale-110 transition-transform" />
+                    </div>
+                  </div>
                 </div>
+                {/* Decorative Elements */}
+                <div className="absolute -top-6 -right-6 size-32 bg-primary/10 blur-3xl rounded-full -z-10 animate-pulse" />
+                <div className="absolute -bottom-6 -left-6 size-48 bg-blue-500/10 blur-3xl rounded-full -z-10 animate-pulse" style={{ animationDelay: '1s' }} />
               </div>
             </Reveal>
           </div>
