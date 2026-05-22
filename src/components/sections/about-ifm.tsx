@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Trophy, Globe, Gem, Target, Play } from "lucide-react";
@@ -5,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
-const features = [
+const mainFeatures = [
   {
     icon: <Target className="size-5 text-white" />,
     title: "Football Manager Game",
@@ -25,6 +26,29 @@ const features = [
     icon: <Gem className="size-5 text-white" />,
     title: "IFM Economy",
     description: "The IFM token powers transfers, upgrades, marketplace activity, competitions, and the wider economic loop."
+  }
+];
+
+const gameplayDetails = [
+  {
+    number: "01",
+    title: "Squad Management",
+    description: "Control lineups, roles, formations, and player development as you build a club with long-term ambition."
+  },
+  {
+    number: "02",
+    title: "Match Competition",
+    description: "Compete in league-based progression systems where strategy, performance, and preparation shape your results."
+  },
+  {
+    number: "03",
+    title: "Training & Growth",
+    description: "Improve player performance, sharpen tactical identity, and invest in systems that compound over time."
+  },
+  {
+    number: "04",
+    title: "Transfers & Market",
+    description: "Strengthen your club through player movement, asset decisions, and a football-first marketplace loop."
   }
 ];
 
@@ -75,7 +99,7 @@ export function AboutIFM() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
-          {features.map((feature, idx) => (
+          {mainFeatures.map((feature, idx) => (
             <div key={idx} className="p-8 rounded-3xl bg-[#0A0A0A] border border-white/5 hover:border-white/10 transition-colors space-y-4">
               <div className="size-10 rounded-xl bg-white/5 flex items-center justify-center">
                 {feature.icon}
@@ -91,37 +115,59 @@ export function AboutIFM() {
 
       {/* Gameplay Showcase Section */}
       <section className="py-24 container px-4 mx-auto">
-        <div className="flex flex-col lg:flex-row gap-16 items-center">
-          <div className="flex-1 space-y-8">
-            <div className="flex items-center gap-2">
-               <div className="h-px w-8 bg-primary/40" />
-               <span className="text-[10px] font-bold uppercase tracking-widest text-primary">The Game</span>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="space-y-12">
+            <div className="space-y-8">
+              <div className="flex items-center gap-2">
+                 <div className="h-px w-8 bg-primary/40" />
+                 <span className="text-[10px] font-bold uppercase tracking-widest text-primary">The Game</span>
+                 <div className="h-px w-8 bg-primary/40" />
+              </div>
+              <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
+                Football-first gameplay at the <span className="text-[hsl(var(--brand-blue))]">core of the platform.</span>
+              </h2>
+              <p className="text-white/60 text-sm leading-relaxed font-medium max-w-lg">
+                Visitors should leave with no doubt that IFM is a football manager experience built around squad building, matches, progression, tactics, and long-term club growth.
+              </p>
+              <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-widest text-[10px] px-8 py-6 shadow-[0_0_20px_rgba(232,139,23,0.3)] transition-all">
+                Learn More
+              </Button>
             </div>
-            <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
-              Football-first gameplay at the <span className="text-[hsl(var(--brand-blue))]">core of the platform.</span>
-            </h2>
-            <p className="text-muted-foreground text-sm leading-relaxed font-medium">
-              Visitors should leave with no doubt that IFM is a football manager experience built around squad building, matches, progression, tactics, and long-term club growth.
-            </p>
-            <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-widest text-[10px] px-8 py-6">
-              Learn More
-            </Button>
+
+            {/* Feature List Cards */}
+            <div className="space-y-4">
+              {gameplayDetails.map((item, idx) => (
+                <div key={idx} className="p-6 rounded-3xl bg-white/5 border border-white/10 flex gap-6 items-start hover:bg-white/[0.07] transition-all group">
+                  <div className="size-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
+                    <span className="text-[10px] font-bold text-primary/80">{item.number}</span>
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="font-headline font-bold text-white">{item.title}</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed font-medium">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="flex-1 w-full relative">
-            <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 group">
-              <Image 
-                src={gameplayImg?.imageUrl || ""} 
-                alt="Gameplay" 
-                fill 
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                data-ai-hint="football game"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                 <div className="size-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-                   <Play className="size-6 text-white fill-white ml-1" />
-                 </div>
+          <div className="relative">
+            <div className="sticky top-24">
+              <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 group shadow-2xl">
+                <Image 
+                  src={gameplayImg?.imageUrl || ""} 
+                  alt="Gameplay" 
+                  fill 
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  data-ai-hint="football game"
+                />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                   <div className="size-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+                     <Play className="size-6 text-white fill-white ml-1" />
+                   </div>
+                </div>
               </div>
             </div>
           </div>
