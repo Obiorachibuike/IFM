@@ -31,11 +31,24 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30 selection:text-white;
+    @apply text-foreground font-body antialiased selection:bg-primary/30 selection:text-white overflow-x-hidden;
+    background-color: #030303;
+    background-image: 
+      radial-gradient(circle at 50% -20%, hsla(33, 81%, 50%, 0.12), transparent 70%),
+      radial-gradient(circle at 0% 50%, hsla(217, 91%, 60%, 0.05), transparent 50%),
+      radial-gradient(circle at 100% 80%, hsla(8, 80%, 40%, 0.08), transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-attachment: fixed;
+    animation: backgroundMove 60s linear infinite;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline tracking-tight;
   }
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+  100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 100%; }
 }
 
 .glass-card {
@@ -116,10 +129,10 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-background;
+  @apply bg-transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-muted rounded-full;
+  @apply bg-white/10 rounded-full;
 }
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-primary/50;
