@@ -155,13 +155,15 @@ export function AboutIFM() {
           <div className="relative">
             <div className="sticky top-24">
               <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 group shadow-2xl">
-                <Image 
-                  src={gameplayImg?.imageUrl || ""} 
-                  alt="Gameplay" 
-                  fill 
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  data-ai-hint="football game"
-                />
+                {gameplayImg?.imageUrl && (
+                  <Image 
+                    src={gameplayImg.imageUrl} 
+                    alt="Gameplay" 
+                    fill 
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    data-ai-hint="football game"
+                  />
+                )}
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
                 <div className="absolute inset-0 flex items-center justify-center">
                    <div className="size-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">

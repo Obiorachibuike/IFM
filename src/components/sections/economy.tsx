@@ -67,13 +67,15 @@ export function EconomyDashboard() {
           </div>
 
           <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
-            <Image 
-              src={tokenImg?.imageUrl || ""} 
-              alt="IFM Token" 
-              fill 
-              className="object-cover"
-              data-ai-hint="blue coins"
-            />
+            {tokenImg?.imageUrl && (
+              <Image 
+                src={tokenImg.imageUrl} 
+                alt="IFM Token" 
+                fill 
+                className="object-cover"
+                data-ai-hint="blue coins"
+              />
+            )}
           </div>
         </div>
 

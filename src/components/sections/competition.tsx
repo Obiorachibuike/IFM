@@ -93,13 +93,15 @@ export function Competition() {
           </GlassCard>
 
           <div className="relative aspect-square rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-            <Image 
-              src={compImg?.imageUrl || ""} 
-              alt="Competition" 
-              fill 
-              className="object-cover"
-              data-ai-hint="football match"
-            />
+            {compImg?.imageUrl && (
+              <Image 
+                src={compImg.imageUrl} 
+                alt="Competition" 
+                fill 
+                className="object-cover"
+                data-ai-hint="football match"
+              />
+            )}
             {/* Overlay Gradient as seen in screenshot */}
             <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
           </div>

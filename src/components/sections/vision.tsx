@@ -46,13 +46,15 @@ export function VisionSection() {
 
         {/* Cinematic Visual with League Table */}
         <div className="relative w-full aspect-[21/10] rounded-[2.5rem] overflow-hidden border border-white/10 mb-12 group shadow-2xl">
-          <Image 
-            src={stadiumImg?.imageUrl || ""} 
-            alt="Vision Stadium" 
-            fill 
-            className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000"
-            data-ai-hint="stadium arena"
-          />
+          {stadiumImg?.imageUrl && (
+            <Image 
+              src={stadiumImg.imageUrl} 
+              alt="Vision Stadium" 
+              fill 
+              className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-1000"
+              data-ai-hint="stadium arena"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent" />
           
           {/* Soccer League Table Overlay */}
