@@ -1,0 +1,132 @@
+"use client";
+
+import { Trophy, Globe, Gem, Target, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+const features = [
+  {
+    icon: <Target className="size-5 text-white" />,
+    title: "Football Manager Game",
+    description: "Build your squad, shape tactics, develop talent, and compete across a long-term football management ecosystem."
+  },
+  {
+    icon: <Trophy className="size-5 text-white" />,
+    title: "Digital Ownership",
+    description: "Players, assets, and progression systems are designed to create real value and persistent engagement across the platform."
+  },
+  {
+    icon: <Globe className="size-5 text-white" />,
+    title: "Competitive Leagues",
+    description: "Rise through divisions, chase rewards, strengthen your club, and compete for status in a global manager economy."
+  },
+  {
+    icon: <Gem className="size-5 text-white" />,
+    title: "IFM Economy",
+    description: "The IFM token powers transfers, upgrades, marketplace activity, competitions, and the wider economic loop."
+  }
+];
+
+export function AboutIFM() {
+  const gameplayImg = PlaceHolderImages.find(img => img.id === 'gameplay-preview');
+
+  return (
+    <div className="bg-background">
+      {/* Ticker Section */}
+      <div className="py-6 border-y border-white/5 overflow-hidden bg-black/20">
+        <div className="flex animate-marquee whitespace-nowrap gap-12 items-center">
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="flex gap-12 items-center">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60 flex items-center gap-4">
+                System Economy <span className="size-1 rounded-full bg-primary/40" />
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60 flex items-center gap-4">
+                Football-First <span className="size-1 rounded-full bg-primary/40" />
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60 flex items-center gap-4">
+                Genesis Access <span className="size-1 rounded-full bg-primary/40" />
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60 flex items-center gap-4">
+                IFM Token <span className="size-1 rounded-full bg-primary/40" />
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60 flex items-center gap-4">
+                Competitive Leagues <span className="size-1 rounded-full bg-primary/40" />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Intro Section */}
+      <section className="py-24 container px-4 mx-auto text-center">
+        <div className="max-w-3xl mx-auto space-y-6">
+          <div className="flex items-center justify-center gap-2">
+             <div className="h-px w-8 bg-primary/40" />
+             <span className="text-[10px] font-bold uppercase tracking-widest text-primary">What is IFM</span>
+             <div className="h-px w-8 bg-primary/40" />
+          </div>
+          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
+            A football manager brand with a <span className="text-primary">real ownership layer.</span>
+          </h2>
+          <p className="text-muted-foreground text-sm font-medium">
+            Football-first gameplay. A competitive ecosystem. An economy that rewards ambition.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
+          {features.map((feature, idx) => (
+            <div key={idx} className="p-8 rounded-3xl bg-[#0A0A0A] border border-white/5 hover:border-white/10 transition-colors space-y-4">
+              <div className="size-10 rounded-xl bg-white/5 flex items-center justify-center">
+                {feature.icon}
+              </div>
+              <h4 className="font-headline font-bold text-lg">{feature.title}</h4>
+              <p className="text-xs text-muted-foreground leading-relaxed font-medium">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Gameplay Showcase Section */}
+      <section className="py-24 container px-4 mx-auto">
+        <div className="flex flex-col lg:flex-row gap-16 items-center">
+          <div className="flex-1 space-y-8">
+            <div className="flex items-center gap-2">
+               <div className="h-px w-8 bg-primary/40" />
+               <span className="text-[10px] font-bold uppercase tracking-widest text-primary">The Game</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
+              Football-first gameplay at the <span className="text-[hsl(var(--brand-blue))]">core of the platform.</span>
+            </h2>
+            <p className="text-muted-foreground text-sm leading-relaxed font-medium">
+              Visitors should leave with no doubt that IFM is a football manager experience built around squad building, matches, progression, tactics, and long-term club growth.
+            </p>
+            <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-bold uppercase tracking-widest text-[10px] px-8 py-6">
+              Learn More
+            </Button>
+          </div>
+
+          <div className="flex-1 w-full relative">
+            <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 group">
+              <Image 
+                src={gameplayImg?.imageUrl || ""} 
+                alt="Gameplay" 
+                fill 
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                data-ai-hint="football game"
+              />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                 <div className="size-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+                   <Play className="size-6 text-white fill-white ml-1" />
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

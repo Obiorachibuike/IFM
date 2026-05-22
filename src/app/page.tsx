@@ -1,11 +1,10 @@
-
 import { Hero } from "@/components/sections/hero";
+import { AboutIFM } from "@/components/sections/about-ifm";
 import { ClubArchitect } from "@/components/sections/club-architect";
 import { EconomyDashboard } from "@/components/sections/economy";
 import { GenesisGallery } from "@/components/sections/gallery";
 import { Roadmap } from "@/components/sections/roadmap";
 import { Footer } from "@/components/sections/footer";
-import { Zap } from "lucide-react";
 
 export default function Home() {
   return (
@@ -43,6 +42,7 @@ export default function Home() {
       </nav>
 
       <Hero />
+      <AboutIFM />
       <ClubArchitect />
       <EconomyDashboard />
       <GenesisGallery />
