@@ -3,8 +3,11 @@
 
 import { Badge } from "@/components/ui/badge";
 import { ShieldCheck } from "lucide-react";
+import { useWaitlist } from "@/components/waitlist-context";
 
 export function GetApp() {
+  const { openWaitlist } = useWaitlist();
+
   return (
     <section id="mobile" className="py-32 bg-background relative overflow-hidden">
       {/* Background Glow */}
@@ -67,7 +70,7 @@ export function GetApp() {
           <div className="pt-12 flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">
             <ShieldCheck className="size-3 text-primary/40" />
             <p>
-              <a href="#" className="text-primary hover:underline transition-all">Join the waitlist</a> to be first in line when we launch
+              <button onClick={openWaitlist} className="text-primary hover:underline transition-all">Join the waitlist</button> to be first in line when we launch
             </p>
             <ShieldCheck className="size-3 text-primary/40" />
           </div>

@@ -3,8 +3,11 @@
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { useWaitlist } from "@/components/waitlist-context";
 
 export function FinalCTA() {
+  const { openWaitlist } = useWaitlist();
+
   return (
     <section className="py-12 container px-4 mx-auto">
       <div className="relative w-full aspect-[21/9] md:aspect-[21/7] rounded-[2.5rem] overflow-hidden border border-white/10 group shadow-2xl">
@@ -35,10 +38,16 @@ export function FinalCTA() {
           </div>
 
           <div className="flex flex-wrap gap-4">
-            <Button className="h-12 px-8 bg-primary text-black font-bold uppercase tracking-widest rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.3)]">
+            <Button 
+              onClick={openWaitlist}
+              className="h-12 px-8 bg-primary text-black font-bold uppercase tracking-widest rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.3)]"
+            >
               Join Waitlist
             </Button>
-            <Button variant="outline" className="h-12 px-8 bg-white/5 border-white/10 backdrop-blur-md text-white font-bold uppercase tracking-widest rounded-full hover:bg-white/10 transition-all">
+            <Button 
+              onClick={openWaitlist}
+              variant="outline" className="h-12 px-8 bg-white/5 border-white/10 backdrop-blur-md text-white font-bold uppercase tracking-widest rounded-full hover:bg-white/10 transition-all"
+            >
               Explore Genesis
             </Button>
           </div>

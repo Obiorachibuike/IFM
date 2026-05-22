@@ -1,4 +1,6 @@
 
+"use client";
+
 import { Hero } from "@/components/sections/hero";
 import { AboutIFM } from "@/components/sections/about-ifm";
 import { ClubArchitect } from "@/components/sections/club-architect";
@@ -10,8 +12,11 @@ import { VisionSection } from "@/components/sections/vision";
 import { FAQ } from "@/components/sections/faq";
 import { FinalCTA } from "@/components/sections/final-cta";
 import { Footer } from "@/components/sections/footer";
+import { useWaitlist } from "@/components/waitlist-context";
 
 export default function Home() {
+  const { openWaitlist } = useWaitlist();
+
   return (
     <main className="min-h-screen selection:bg-primary/30">
       {/* Navbar matching screenshot */}
@@ -36,10 +41,16 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button className="hidden sm:block px-4 py-2 text-[10px] font-bold uppercase tracking-wider bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all">
+            <button 
+              onClick={openWaitlist}
+              className="hidden sm:block px-4 py-2 text-[10px] font-bold uppercase tracking-wider bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all"
+            >
               Genesis
             </button>
-            <button className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider bg-primary text-black rounded-full hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(232,139,23,0.3)]">
+            <button 
+              onClick={openWaitlist}
+              className="px-4 py-2 text-[10px] font-bold uppercase tracking-wider bg-primary text-black rounded-full hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(232,139,23,0.3)]"
+            >
               Join Waitlist
             </button>
           </div>

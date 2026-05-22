@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Play } from "lucide-react";
 import Image from "next/image";
+import { useWaitlist } from "@/components/waitlist-context";
 
 export function Hero() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
+  const { openWaitlist } = useWaitlist();
 
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
@@ -52,7 +54,10 @@ export function Hero() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-4 pt-4">
-            <Button className="h-12 px-8 bg-primary text-black font-bold uppercase tracking-widest rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.2)]">
+            <Button 
+              onClick={openWaitlist}
+              className="h-12 px-8 bg-primary text-black font-bold uppercase tracking-widest rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.2)]"
+            >
               Join Waitlist
             </Button>
             <Button variant="outline" className="h-12 px-8 bg-white/5 border-white/10 backdrop-blur-md text-white font-bold uppercase tracking-widest rounded-full hover:bg-white/10 transition-all group">
