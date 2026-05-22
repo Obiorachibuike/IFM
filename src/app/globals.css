@@ -5,24 +5,24 @@
 
 @layer base {
   :root {
-    --background: 36 18% 7%;
-    --foreground: 33 20% 98%;
-    --card: 36 18% 9%;
-    --card-foreground: 33 20% 98%;
-    --popover: 36 18% 7%;
-    --popover-foreground: 33 20% 98%;
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
     --primary: 33 81% 50%;
-    --primary-foreground: 36 18% 7%;
-    --secondary: 36 10% 15%;
-    --secondary-foreground: 33 81% 50%;
-    --muted: 36 10% 15%;
-    --muted-foreground: 33 10% 65%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
     --accent: 8 80% 40%;
-    --accent-foreground: 33 20% 98%;
-    --destructive: 0 84.2% 60.2%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 36 10% 20%;
-    --input: 36 10% 20%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
     --ring: 33 81% 50%;
     --radius: 0.75rem;
   }
@@ -33,7 +33,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline;
@@ -41,7 +41,7 @@
 }
 
 .glass-card {
-  @apply bg-card/60 backdrop-blur-md border border-white/10 shadow-2xl;
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl;
 }
 
 .text-gradient {
@@ -52,12 +52,16 @@
   box-shadow: 0 0 20px rgba(232, 139, 23, 0.3);
 }
 
-.roadmap-line::before {
-  content: '';
-  @apply absolute left-0 right-0 top-1/2 h-0.5 bg-border -translate-y-1/2 z-0;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-/* Custom scrollbar for dark theme */
+.animate-float {
+  animation: float 4s infinite ease-in-out;
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

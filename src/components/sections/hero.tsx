@@ -1,97 +1,89 @@
 
+"use client";
+
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ChevronRight, Zap } from "lucide-react";
+import { Play } from "lucide-react";
 import Image from "next/image";
 
 export function Hero() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
-      {/* Background with cinematic stadium image */}
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      {/* Background Image - Cinematic Player Portrait */}
       <div className="absolute inset-0 z-0">
         <Image
-          src={heroImg?.imageUrl || ""}
+          src="https://picsum.photos/seed/invincible-portrait/1920/1080"
           alt="Invincible FM Hero"
           fill
-          className="object-cover opacity-40 grayscale-[0.5]"
+          className="object-cover object-center sm:object-[center_20%] opacity-70"
           priority
-          data-ai-hint="stadium football"
+          data-ai-hint="football player"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/40 to-background" />
+        {/* Dark Vignette Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
       </div>
 
-      <div className="container relative z-10 px-4 mx-auto text-center lg:text-left flex flex-col lg:flex-row items-center gap-12">
-        <div className="flex-1 space-y-8 animate-in fade-in slide-in-from-left duration-1000">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/20 border border-accent/30 text-accent text-sm font-medium animate-pulse">
-            <Zap className="size-4" />
-            <span>GENESIS SEASON STARTING SOON</span>
+      <div className="container relative z-10 px-4 mx-auto">
+        <div className="max-w-2xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1A1A]/80 border border-white/10 backdrop-blur-md">
+            <div className="size-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
+            <span className="text-[10px] font-bold tracking-[0.1em] text-white/80 uppercase">
+              Football Manager • Digital Ownership
+            </span>
           </div>
-          
-          <h1 className="text-5xl md:text-7xl font-headline font-bold leading-tight">
-            BECOME <span className="text-gradient">INVINCIBLE</span> <br />
-            ON THE PITCH
+
+          {/* Heading */}
+          <h1 className="text-5xl md:text-7xl font-headline font-bold leading-[1.1] tracking-tight text-white">
+            Build Your Club.<br />
+            <span className="text-primary">Compete Globally.</span><br />
+            Own Your Legacy.
           </h1>
-          
-          <p className="text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            The next generation of sports management. Build your legacy in a 
-            high-octane economy powered by AI strategy and digital ownership.
+
+          {/* Description */}
+          <p className="text-lg text-white/60 max-w-lg leading-relaxed font-medium">
+            Invincible Football Manager is the next-generation platform
+            combining football-first gameplay, digital ownership, competitive
+            progression, and a full ecosystem economy.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
-            <div className="flex w-full max-w-md bg-secondary/50 rounded-lg p-1 border border-border focus-within:border-primary/50 transition-colors">
-              <Input 
-                placeholder="Enter your email" 
-                className="bg-transparent border-none focus-visible:ring-0 text-base"
-              />
-              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md">
-                Join Waitlist
-                <ChevronRight className="size-4 ml-1" />
-              </Button>
-            </div>
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-4 pt-4">
+            <Button className="h-12 px-8 bg-primary text-black font-bold uppercase tracking-widest rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.2)]">
+              Join Waitlist
+            </Button>
+            <Button variant="outline" className="h-12 px-8 bg-white/5 border-white/10 backdrop-blur-md text-white font-bold uppercase tracking-widest rounded-full hover:bg-white/10 transition-all group">
+              <Play className="size-4 mr-2 fill-white group-hover:scale-110 transition-transform" />
+              Explore Gameplay
+            </Button>
           </div>
-          
-          <div className="flex items-center gap-6 text-sm text-muted-foreground pt-4">
-            <div className="flex items-center gap-2">
-              <div className="size-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
-              <span>10,000+ Drafted</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="size-2 rounded-full bg-primary animate-ping" />
-              <span>Live Economy Dashboard</span>
-            </div>
+
+          {/* Stats Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12">
+            {[
+              { label: "Genesis Tiers", value: "4" },
+              { label: "IFM Supply", value: "10B" },
+              { label: "Progression", value: "∞" },
+              { label: "Football-First", value: "1st" },
+            ].map((stat, i) => (
+              <div key={i} className="bg-white/5 border border-white/10 backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-1">
+                <span className="text-2xl font-headline font-bold text-white">{stat.value}</span>
+                <span className="text-[10px] uppercase tracking-wider text-white/40 font-bold">{stat.label}</span>
+              </div>
+            ))}
           </div>
         </div>
+      </div>
 
-        {/* Floating Asymmetric Grid for value props */}
-        <div className="flex-1 w-full max-w-xl animate-in fade-in slide-in-from-right duration-1000">
-          <div className="grid grid-cols-2 gap-4 relative">
-            <div className="col-span-1 mt-12">
-              <div className="bg-card/40 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl animate-float">
-                <h3 className="text-primary font-headline font-bold text-2xl mb-2">10B IFM</h3>
-                <p className="text-sm text-muted-foreground">Total fixed supply ecosystem fueling the global competition.</p>
-              </div>
+      {/* Subtle Logo Watermark on right */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-10 hidden xl:block pointer-events-none">
+        <div className="size-[600px] border-[40px] border-white/20 rounded-full flex items-center justify-center p-20">
+            <div className="size-full border-[20px] border-white/20 rounded-full flex items-center justify-center">
+                 <div className="size-40 bg-white/40 rounded-full" />
             </div>
-            <div className="col-span-1">
-               <div className="bg-card/40 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl animate-float [animation-delay:1s]">
-                <h3 className="text-accent font-headline font-bold text-2xl mb-2">AI ARCHITECT</h3>
-                <p className="text-sm text-muted-foreground">Generate unique club ethos and winning strategies with GenAI.</p>
-              </div>
-            </div>
-            <div className="col-span-2 mt-4">
-               <div className="bg-gradient-to-br from-primary/20 to-accent/20 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl flex items-center gap-6">
-                <div className="size-16 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shrink-0">
-                  <Zap className="size-8 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-headline font-bold text-xl mb-1 text-white">Genesis Tier</h3>
-                  <p className="text-sm text-muted-foreground">Exclusive perks for early adopters and stadium owners.</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
