@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -35,6 +36,12 @@
       "description": "Top-down view of a football management simulation game",
       "imageUrl": "https://picsum.photos/seed/gameplay/800/450",
       "imageHint": "football game"
+    },
+    {
+      "id": "professional-box",
+      "description": "Cinematic IFM Professional Box crate in a dark environment",
+      "imageUrl": "https://picsum.photos/seed/professionalbox/1200/800",
+      "imageHint": "futuristic crate"
     }
   ]
 }
