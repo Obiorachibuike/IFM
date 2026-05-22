@@ -1,10 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Play } from "lucide-react";
 import Image from "next/image";
 import { useWaitlist } from "@/components/waitlist-context";
+import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/reveal";
 
 export function Hero() {
   const { openWaitlist } = useWaitlist();
@@ -27,68 +27,81 @@ export function Hero() {
       </div>
 
       <div className="container relative z-10 px-4 mx-auto">
-        <div className="max-w-2xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1A1A]/80 border border-white/10 backdrop-blur-md">
-            <div className="size-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
-            <span className="text-[10px] font-bold tracking-[0.1em] text-white/80 uppercase">
-              Football Manager • Digital Ownership
-            </span>
-          </div>
-
-          {/* Heading */}
-          <h1 className="text-5xl md:text-7xl font-headline font-bold leading-[1.1] tracking-tight text-white">
-            <span className="text-gradient">Build Your Club.</span><br />
-            <span className="text-gradient-primary">Compete Globally.</span><br />
-            <span className="text-gradient">Own Your Legacy.</span>
-          </h1>
-
-          {/* Description */}
-          <p className="text-lg text-white/60 max-w-lg leading-relaxed font-medium">
-            Invincible Football Manager is the next-generation platform
-            combining football-first gameplay, digital ownership, competitive
-            progression, and a full ecosystem economy.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-4 pt-4">
-            <Button 
-              onClick={openWaitlist}
-              className="h-12 px-8 bg-primary text-black font-bold uppercase tracking-widest rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.2)]"
-            >
-              Join Waitlist
-            </Button>
-            <Button variant="outline" className="h-12 px-8 bg-white/5 border-white/10 backdrop-blur-md text-white font-bold uppercase tracking-widest rounded-full hover:bg-white/10 transition-all group">
-              <Play className="size-4 mr-2 fill-white group-hover:scale-110 transition-transform" />
-              Explore Gameplay
-            </Button>
-          </div>
-
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12">
-            {[
-              { label: "Genesis Tiers", value: "4" },
-              { label: "IFM Supply", value: "10B" },
-              { label: "Progression", value: "∞" },
-              { label: "Football-First", value: "1st" },
-            ].map((stat, i) => (
-              <div key={i} className="bg-white/5 border border-white/10 backdrop-blur-md p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-1">
-                <span className="text-2xl font-headline font-bold text-white text-gradient">{stat.value}</span>
-                <span className="text-[10px] uppercase tracking-wider text-white/40 font-bold">{stat.label}</span>
+        <div className="max-w-3xl">
+          <StaggerContainer className="space-y-10">
+            {/* Badge */}
+            <StaggerItem>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1A1A]/80 border border-white/10 backdrop-blur-xl shadow-2xl">
+                <div className="size-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_12px_rgba(34,197,94,0.8)]" />
+                <span className="text-[10px] font-black tracking-[0.2em] text-white uppercase">
+                  Football Manager • Digital Ownership
+                </span>
               </div>
-            ))}
-          </div>
+            </StaggerItem>
+
+            {/* Heading */}
+            <StaggerItem>
+              <h1 className="text-6xl md:text-8xl font-headline font-bold leading-[1.05] tracking-tight text-white">
+                <span className="text-gradient">Build Your Club.</span><br />
+                <span className="text-gradient-primary">Compete Globally.</span><br />
+                <span className="text-gradient">Own Your Legacy.</span>
+              </h1>
+            </StaggerItem>
+
+            {/* Description */}
+            <StaggerItem>
+              <p className="text-xl text-white/50 max-w-xl leading-relaxed font-medium">
+                Invincible Football Manager is the next-generation platform
+                combining football-first gameplay, digital ownership, competitive
+                progression, and a full ecosystem economy.
+              </p>
+            </StaggerItem>
+
+            {/* Action Buttons */}
+            <StaggerItem>
+              <div className="flex flex-wrap items-center gap-6 pt-4">
+                <Button 
+                  onClick={openWaitlist}
+                  className="h-16 px-10 bg-primary text-black font-black uppercase tracking-[0.2em] rounded-full hover:bg-primary/90 transition-all shadow-[0_0_40px_rgba(232,139,23,0.3)] hover:shadow-[0_0_60px_rgba(232,139,23,0.5)] active:scale-95 group overflow-hidden relative"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shimmer" />
+                  Join Waitlist
+                </Button>
+                <Button variant="outline" className="h-16 px-10 bg-white/5 border-white/10 backdrop-blur-xl text-white font-black uppercase tracking-[0.2em] rounded-full hover:bg-white/10 hover:border-white/20 transition-all group">
+                  <Play className="size-5 mr-3 fill-white group-hover:scale-125 transition-transform" />
+                  Explore Gameplay
+                </Button>
+              </div>
+            </StaggerItem>
+
+            {/* Stats Grid */}
+            <StaggerItem>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-16">
+                {[
+                  { label: "Genesis Tiers", value: "4" },
+                  { label: "IFM Supply", value: "10B" },
+                  { label: "Progression", value: "∞" },
+                  { label: "Football-First", value: "1st" },
+                ].map((stat, i) => (
+                  <div key={i} className="bg-white/[0.03] border border-white/5 backdrop-blur-xl p-8 rounded-3xl flex flex-col items-center justify-center text-center space-y-2 hover:bg-white/[0.06] hover:border-white/10 transition-all hover:-translate-y-2 group cursor-default">
+                    <span className="text-3xl font-headline font-bold text-white group-hover:text-primary transition-colors">{stat.value}</span>
+                    <span className="text-[10px] uppercase tracking-[0.3em] text-white/30 font-black">{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+            </StaggerItem>
+          </StaggerContainer>
         </div>
       </div>
 
       {/* Subtle Logo Watermark on right */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-10 hidden xl:block pointer-events-none">
-        <div className="size-[600px] border-[40px] border-white/20 rounded-full flex items-center justify-center p-20">
-            <div className="size-full border-[20px] border-white/20 rounded-full flex items-center justify-center">
-                 <div className="size-40 bg-white/40 rounded-full" />
+      <Reveal direction="none" rotate={10} delay={1} className="absolute right-0 top-1/2 -translate-y-1/2 opacity-5 hidden xl:block pointer-events-none">
+        <div className="size-[800px] border-[60px] border-white/20 rounded-full flex items-center justify-center p-32 animate-rotate-slow">
+            <div className="size-full border-[30px] border-white/20 rounded-full flex items-center justify-center">
+                 <div className="size-60 bg-white/40 rounded-full blur-3xl" />
             </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

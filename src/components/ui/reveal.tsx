@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useRef } from "react";
@@ -9,8 +8,11 @@ interface RevealProps {
   width?: "fit-content" | "100%";
   className?: string;
   delay?: number;
-  direction?: "up" | "down" | "left" | "right";
+  duration?: number;
+  direction?: "up" | "down" | "left" | "right" | "none";
   distance?: number;
+  rotate?: number;
+  scale?: number;
 }
 
 export const Reveal = ({ 
@@ -18,8 +20,11 @@ export const Reveal = ({
   width = "100%", 
   className, 
   delay = 0.2,
+  duration = 0.6,
   direction = "up",
-  distance = 30
+  distance = 40,
+  rotate = 0,
+  scale = 1
 }: RevealProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -36,11 +41,15 @@ export const Reveal = ({
       opacity: 0, 
       y: direction === "up" ? distance : direction === "down" ? -distance : 0,
       x: direction === "left" ? distance : direction === "right" ? -distance : 0,
+      rotate: rotate,
+      scale: scale === 1 ? 1 : scale
     },
     visible: { 
       opacity: 1, 
       y: 0,
       x: 0,
+      rotate: 0,
+      scale: 1
     },
   };
 
@@ -50,7 +59,7 @@ export const Reveal = ({
         variants={variants}
         initial="hidden"
         animate={mainControls}
-        transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>

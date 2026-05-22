@@ -54,12 +54,25 @@
   @apply bg-clip-text text-transparent bg-gradient-to-r from-[#3B82F6] to-[#60A5FA];
 }
 
-.glow-orange {
-  box-shadow: 0 0 30px rgba(232, 139, 23, 0.15);
+/* Interactive Shadows */
+.glow-primary {
+  @apply transition-all duration-300;
+  box-shadow: 0 0 20px rgba(232, 139, 23, 0.1);
+}
+.glow-primary:hover {
+  box-shadow: 0 0 40px rgba(232, 139, 23, 0.25);
+}
+.glow-primary:active {
+  box-shadow: 0 0 10px rgba(232, 139, 23, 0.4);
+  transform: scale(0.98);
 }
 
 .glow-blue {
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+  @apply transition-all duration-300;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+}
+.glow-blue:hover {
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.25);
 }
 
 @keyframes marquee {
@@ -73,22 +86,20 @@
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-15px); }
 }
 
 .animate-float {
-  animation: float 4s infinite ease-in-out;
+  animation: float 6s infinite ease-in-out;
 }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
 }
 
 @keyframes shimmer {
@@ -97,7 +108,7 @@
 }
 
 .animate-shimmer {
-  animation: shimmer 2s infinite;
+  animation: shimmer 2.5s infinite;
 }
 
 /* Custom scrollbar */
