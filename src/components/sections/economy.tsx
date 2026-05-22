@@ -4,32 +4,58 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { ArrowLeftRight, ArrowUp, Trophy, ShoppingCart, Coins, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
 
 const tokenUtilities = [
   {
-    icon: <ArrowLeftRight className="size-4 text-[#E88B17]" />,
+    icon: <ArrowLeftRight className="size-5" />,
     label: "Player Transfers",
-    iconBg: "bg-[#2A1D0F]"
+    description: "Trade players on the global marketplace with absolute transparency.",
+    borderColor: "border-orange-500/20",
+    iconColor: "text-orange-500",
+    iconBg: "bg-orange-500/10",
+    hoverGlow: "hover:shadow-[0_0_40px_rgba(232,139,23,0.1)]",
+    hoverBorder: "hover:border-orange-500/50"
   },
   {
-    icon: <ArrowUp className="size-4 text-[#A8D1E7]" />,
+    icon: <ArrowUp className="size-5" />,
     label: "Club Upgrades",
-    iconBg: "bg-[#1A252C]"
+    description: "Enhance facilities and stadiums to boost performance.",
+    borderColor: "border-blue-500/20",
+    iconColor: "text-blue-500",
+    iconBg: "bg-blue-500/10",
+    hoverGlow: "hover:shadow-[0_0_40px_rgba(59,130,246,0.1)]",
+    hoverBorder: "hover:border-blue-500/50"
   },
   {
-    icon: <Trophy className="size-4 text-[#FACC15]" />,
+    icon: <Trophy className="size-5" />,
     label: "Tournament Entry",
-    iconBg: "bg-[#2E2813]"
+    description: "Compete in high-stakes tournaments for massive rewards.",
+    borderColor: "border-yellow-500/20",
+    iconColor: "text-yellow-500",
+    iconBg: "bg-yellow-500/10",
+    hoverGlow: "hover:shadow-[0_0_40px_rgba(234,179,8,0.1)]",
+    hoverBorder: "hover:border-yellow-500/50"
   },
   {
-    icon: <ShoppingCart className="size-4 text-[#A8D1E7]" />,
+    icon: <ShoppingCart className="size-5" />,
     label: "Marketplace",
-    iconBg: "bg-[#1A252C]"
+    description: "Purchase exclusive digital assets and manager perks.",
+    borderColor: "border-emerald-500/20",
+    iconColor: "text-emerald-500",
+    iconBg: "bg-emerald-500/10",
+    hoverGlow: "hover:shadow-[0_0_40px_rgba(16,185,129,0.1)]",
+    hoverBorder: "hover:border-emerald-500/50"
   },
   {
-    icon: <Coins className="size-4 text-[#E88B17]" />,
+    icon: <Coins className="size-5" />,
     label: "Ecosystem Rewards",
-    iconBg: "bg-[#2A1D0F]"
+    description: "Earn tokens through performance and loyalty.",
+    borderColor: "border-purple-500/20",
+    iconColor: "text-purple-500",
+    iconBg: "bg-purple-500/10",
+    hoverGlow: "hover:shadow-[0_0_40px_rgba(168,85,247,0.1)]",
+    hoverBorder: "hover:border-purple-500/50"
   }
 ];
 
@@ -63,7 +89,6 @@ export function EconomyDashboard() {
                   <p className="text-[10px] text-white/10 font-bold uppercase tracking-widest pt-2">IFM fixed supply protocol</p>
                 </div>
               </div>
-              {/* Glow effect matching screenshot */}
               <div className="absolute -inset-4 bg-primary/5 blur-3xl -z-0 opacity-50 group-hover:opacity-100 transition-opacity duration-1000" />
             </div>
           </Reveal>
@@ -84,40 +109,62 @@ export function EconomyDashboard() {
           </Reveal>
         </div>
 
-        {/* Bottom Section: Token Utility */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          <div className="lg:col-span-5">
-            <Reveal className="space-y-12">
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="h-px w-10 bg-primary/40" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Token Utility</span>
-                  <div className="h-px w-10 bg-primary/40" />
-                </div>
-                <h2 className="text-5xl font-headline font-bold leading-[1.1] text-white">
-                  Every action inside IFM is<br /><span className="text-gradient">powered by the token.</span>
-                </h2>
-              </div>
+        {/* Bottom Section: Token Utility Cards */}
+        <div className="space-y-12">
+          <Reveal className="space-y-6 text-center lg:text-left">
+            <div className="flex items-center justify-center lg:justify-start gap-4">
+              <div className="h-px w-10 bg-primary/40" />
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Token Utility</span>
+              <div className="h-px w-10 bg-primary/40" />
+            </div>
+            <h2 className="text-5xl font-headline font-bold leading-[1.1] text-white">
+              Every action inside IFM is<br /><span className="text-gradient">powered by the token.</span>
+            </h2>
+          </Reveal>
 
-              <StaggerContainer className="space-y-3">
-                {tokenUtilities.map((utility, idx) => (
-                  <StaggerItem key={idx}>
-                    <div 
-                      className="group flex items-center justify-between p-5 rounded-2xl bg-[#0F0F0F]/60 backdrop-blur-sm border border-white/5 hover:border-white/20 hover:bg-white/[0.04] transition-all cursor-pointer glow-primary"
-                    >
-                      <div className="flex items-center gap-6">
-                        <div className={`size-12 rounded-xl ${utility.iconBg} flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform`}>
-                          {utility.icon}
-                        </div>
-                        <span className="text-sm font-black uppercase tracking-widest text-white/80 group-hover:text-white transition-colors">{utility.label}</span>
-                      </div>
-                      <ChevronRight className="size-4 text-white/20 group-hover:text-primary transition-all group-hover:translate-x-1" />
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tokenUtilities.map((utility, idx) => (
+              <StaggerItem key={idx}>
+                <div 
+                  className={cn(
+                    "group relative p-8 rounded-[2rem] bg-[#0F0F0F]/60 backdrop-blur-sm border transition-all duration-500 cursor-pointer h-full",
+                    utility.borderColor,
+                    utility.hoverBorder,
+                    utility.hoverGlow
+                  )}
+                >
+                  <div className="space-y-6 relative z-10">
+                    <div className={cn(
+                      "size-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-500 border border-white/5",
+                      utility.iconBg,
+                      utility.iconColor
+                    )}>
+                      {utility.icon}
                     </div>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            </Reveal>
-          </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-lg font-headline font-bold text-white tracking-tight">{utility.label}</h4>
+                        <ChevronRight className={cn(
+                          "size-4 transition-all duration-500 group-hover:translate-x-1 opacity-20 group-hover:opacity-100",
+                          utility.iconColor
+                        )} />
+                      </div>
+                      <p className="text-sm text-white/40 leading-relaxed font-medium">
+                        {utility.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Subtle inner gradient on hover */}
+                  <div className={cn(
+                    "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2rem] pointer-events-none",
+                    "bg-gradient-to-br from-white/[0.02] via-transparent to-transparent"
+                  )} />
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
         </div>
       </div>
     </section>
