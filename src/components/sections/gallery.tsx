@@ -1,4 +1,3 @@
-
 "use client";
 
 import { GlassCard } from "@/components/ui/glass-card";
@@ -68,7 +67,7 @@ export function GenesisGallery() {
   const boxImg = PlaceHolderImages.find(img => img.id === 'professional-box');
 
   return (
-    <section className="py-24 bg-background overflow-hidden">
+    <section className="py-24 relative overflow-hidden">
       <div className="container px-4 mx-auto">
         {/* Header Section */}
         <Reveal className="max-w-3xl mb-16 space-y-6">
@@ -77,7 +76,7 @@ export function GenesisGallery() {
              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/80">Genesis Access</span>
              <div className="h-px w-4 bg-primary/40" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
+          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
             A structured entry layer into the <span className="text-primary">IFM ecosystem.</span>
           </h2>
           <p className="text-muted-foreground text-sm font-medium leading-relaxed max-w-xl">
@@ -124,8 +123,8 @@ export function GenesisGallery() {
               key={idx} 
               className={`flex flex-col p-8 rounded-3xl border transition-all duration-300 ${
                 tier.isTopTier 
-                ? 'bg-[#121212] border-primary/30 shadow-[0_0_40px_rgba(232,139,23,0.05)]' 
-                : 'bg-[#0A0A0A] border-white/5 hover:border-white/10'
+                ? 'bg-[#121212]/80 backdrop-blur-md border-primary/30 shadow-[0_0_40px_rgba(232,139,23,0.05)]' 
+                : 'bg-[#0A0A0A]/60 backdrop-blur-sm border-white/5 hover:border-white/10'
               }`}
             >
               <div className="space-y-6 flex-1">

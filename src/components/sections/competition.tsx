@@ -1,4 +1,3 @@
-
 "use client";
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -44,7 +43,7 @@ export function Competition() {
   const compImg = PlaceHolderImages.find(img => img.id === 'competition-bg');
 
   return (
-    <section id="competition" className="py-24 bg-background">
+    <section id="competition" className="py-24 relative">
       <div className="container px-4 mx-auto">
         {/* Header Section */}
         <div className="max-w-3xl mb-16 space-y-6">
@@ -53,7 +52,7 @@ export function Competition() {
              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/80">Competition</span>
              <div className="h-px w-4 bg-primary/40" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
+          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
             Leagues, progression, and <span className="text-primary">reward-driven retention.</span>
           </h2>
           <p className="text-muted-foreground text-sm font-medium leading-relaxed max-w-xl">
@@ -63,7 +62,7 @@ export function Competition() {
 
         {/* Top Grid: Ladder & Image */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          <GlassCard className="p-8 bg-[#0A0A0A] border-white/5 space-y-8 h-full flex flex-col justify-center">
+          <GlassCard className="p-8 bg-[#0A0A0A]/60 backdrop-blur-sm border-white/5 space-y-8 h-full flex flex-col justify-center">
             <div className="flex items-center justify-between">
               <div className="space-y-1">
                 <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/40">League Snapshot</span>
@@ -103,14 +102,14 @@ export function Competition() {
               />
             )}
             {/* Overlay Gradient as seen in screenshot */}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
           </div>
         </div>
 
         {/* Progression Steps List */}
         <div className="max-w-2xl space-y-3">
           {progressionSteps.map((item, idx) => (
-            <div key={idx} className="p-6 rounded-2xl bg-[#0A0A0A] border border-white/5 hover:border-white/10 transition-all group">
+            <div key={idx} className="p-6 rounded-2xl bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 hover:border-white/10 transition-all group">
               <div className="space-y-1">
                 <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-primary/60">{item.step}</span>
                 <h4 className="font-headline font-bold text-white text-lg">{item.title}</h4>

@@ -1,9 +1,8 @@
-
 "use client";
 
 export function Footer() {
   return (
-    <footer className="bg-background pt-24 pb-12">
+    <footer className="relative pt-24 pb-12">
       <div className="container px-4 mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16">
           <div className="flex items-center gap-3">

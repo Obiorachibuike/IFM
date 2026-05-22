@@ -37,16 +37,16 @@ export function EconomyDashboard() {
   const tokenImg = PlaceHolderImages.find(img => img.id === 'token-visual');
 
   return (
-    <section className="py-24 bg-background">
+    <section className="py-24 relative">
       <div className="container px-4 mx-auto">
         {/* Top Section: The Engine */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-32">
           <Reveal direction="right">
             <div className="relative group">
-              <div className="p-12 rounded-[2.5rem] bg-[#0A0A0A] border border-white/5 relative z-10 space-y-10 shadow-2xl hover:border-primary/20 transition-all duration-700">
+              <div className="p-12 rounded-[2.5rem] bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 relative z-10 space-y-10 shadow-2xl hover:border-primary/20 transition-all duration-700">
                 <div className="space-y-6">
                   <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">IFM Token</span>
-                  <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight">
+                  <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight text-white">
                     The <span className="text-gradient-primary">engine of the ecosystem.</span>
                   </h2>
                   <p className="text-white/40 text-lg leading-relaxed max-w-md font-medium">
@@ -94,7 +94,7 @@ export function EconomyDashboard() {
                   <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Token Utility</span>
                   <div className="h-px w-10 bg-primary/40" />
                 </div>
-                <h2 className="text-5xl font-headline font-bold leading-[1.1]">
+                <h2 className="text-5xl font-headline font-bold leading-[1.1] text-white">
                   Every action inside IFM is<br /><span className="text-gradient">powered by the token.</span>
                 </h2>
               </div>
@@ -103,7 +103,7 @@ export function EconomyDashboard() {
                 {tokenUtilities.map((utility, idx) => (
                   <StaggerItem key={idx}>
                     <div 
-                      className="group flex items-center justify-between p-5 rounded-2xl bg-[#0F0F0F] border border-white/5 hover:border-white/20 hover:bg-white/[0.04] transition-all cursor-pointer glow-primary"
+                      className="group flex items-center justify-between p-5 rounded-2xl bg-[#0F0F0F]/60 backdrop-blur-sm border border-white/5 hover:border-white/20 hover:bg-white/[0.04] transition-all cursor-pointer glow-primary"
                     >
                       <div className="flex items-center gap-6">
                         <div className={`size-12 rounded-xl ${utility.iconBg} flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform`}>

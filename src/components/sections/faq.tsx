@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -34,7 +33,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="py-24 bg-background">
+    <section className="py-24 relative">
       <div className="container px-4 mx-auto max-w-4xl">
         <Reveal className="text-center mb-16 space-y-6">
           <div className="flex items-center justify-center gap-3">
@@ -53,7 +52,7 @@ export function FAQ() {
             <AccordionItem 
               key={index} 
               value={`item-${index}`}
-              className="border border-white/5 bg-[#0A0A0A] rounded-2xl px-8 transition-all data-[state=open]:border-primary/20"
+              className="border border-white/5 bg-[#0A0A0A]/60 backdrop-blur-sm rounded-2xl px-8 transition-all data-[state=open]:border-primary/20"
             >
               <AccordionTrigger className="hover:no-underline py-8 text-sm md:text-base font-bold text-white/90 text-left">
                 {faq.question}

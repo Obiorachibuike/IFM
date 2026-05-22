@@ -56,7 +56,7 @@ export function AboutIFM() {
   const gameplayImg = PlaceHolderImages.find(img => img.id === 'gameplay-preview');
 
   return (
-    <div className="bg-background">
+    <div className="relative">
       {/* Ticker Section */}
       <div className="py-6 border-y border-white/5 overflow-hidden bg-black/20">
         <div className="flex animate-marquee whitespace-nowrap gap-12 items-center">
@@ -90,7 +90,7 @@ export function AboutIFM() {
              <span className="text-[10px] font-bold uppercase tracking-widest text-primary">What is IFM</span>
              <div className="h-px w-8 bg-primary/40" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
+          <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
             A football manager brand with a <span className="text-gradient-primary">real ownership layer.</span>
           </h2>
           <p className="text-muted-foreground text-sm font-medium">
@@ -100,11 +100,11 @@ export function AboutIFM() {
 
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
           {mainFeatures.map((feature, idx) => (
-            <StaggerItem key={idx} className="p-8 rounded-3xl bg-[#0A0A0A] border border-white/5 hover:border-white/10 transition-colors space-y-4">
+            <StaggerItem key={idx} className="p-8 rounded-3xl bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 hover:border-white/10 transition-colors space-y-4">
               <div className="size-10 rounded-xl bg-white/5 flex items-center justify-center">
                 {feature.icon}
               </div>
-              <h4 className="font-headline font-bold text-lg">{feature.title}</h4>
+              <h4 className="font-headline font-bold text-lg text-white">{feature.title}</h4>
               <p className="text-xs text-muted-foreground leading-relaxed font-medium">
                 {feature.description}
               </p>
@@ -123,7 +123,7 @@ export function AboutIFM() {
                  <span className="text-[10px] font-bold uppercase tracking-widest text-primary">The Game</span>
                  <div className="h-px w-8 bg-primary/40" />
               </div>
-              <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">
+              <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
                 Football-first gameplay at the <span className="text-gradient-blue">core of the platform.</span>
               </h2>
               <p className="text-white/60 text-sm leading-relaxed font-medium max-w-lg">
@@ -137,7 +137,7 @@ export function AboutIFM() {
             {/* Feature List Cards */}
             <StaggerContainer className="space-y-4">
               {gameplayDetails.map((item, idx) => (
-                <StaggerItem key={idx} className="p-6 rounded-3xl bg-white/5 border border-white/10 flex gap-6 items-start hover:bg-white/[0.07] transition-all group">
+                <StaggerItem key={idx} className="p-6 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10 flex gap-6 items-start hover:bg-white/[0.07] transition-all group">
                   <div className="size-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-primary/40 transition-colors">
                     <span className="text-[10px] font-bold text-primary/80">{item.number}</span>
                   </div>

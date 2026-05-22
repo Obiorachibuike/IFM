@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -34,7 +33,7 @@ const visionPillars = [
 
 export function VisionSection() {
   return (
-    <section id="vision" className="py-24 bg-background">
+    <section id="vision" className="py-24 relative">
       <div className="container px-4 mx-auto">
         {/* Header matching screenshot */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20">
@@ -61,7 +60,7 @@ export function VisionSection() {
           {visionPillars.map((pillar) => (
             <Reveal key={pillar.id} delay={0.1}>
               <div className={cn(
-                "p-8 rounded-[2rem] bg-[#0A0A0A] border border-white/5 h-full flex flex-col space-y-6 transition-all hover:bg-white/[0.02]",
+                "p-8 rounded-[2rem] bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 h-full flex flex-col space-y-6 transition-all hover:bg-white/[0.02]",
                 "border-l-4", pillar.borderColor
               )}>
                 <div className="space-y-4">
