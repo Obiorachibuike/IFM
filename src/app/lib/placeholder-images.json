@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Cinematic stadium atmosphere at night with bright lights",
+      "imageUrl": "https://picsum.photos/seed/invincible-hero/1920/1080",
+      "imageHint": "stadium football"
+    },
+    {
+      "id": "genesis-tier-1",
+      "description": "Golden trophy icon for genesis tier",
+      "imageUrl": "https://picsum.photos/seed/tier1/600/800",
+      "imageHint": "golden trophy"
+    },
+    {
+      "id": "genesis-tier-2",
+      "description": "Elite player card concept",
+      "imageUrl": "https://picsum.photos/seed/tier2/600/800",
+      "imageHint": "football player"
+    },
+    {
+      "id": "genesis-tier-3",
+      "description": "Futuristic mascot concept art",
+      "imageUrl": "https://picsum.photos/seed/tier3/600/800",
+      "imageHint": "robotic mascot"
+    },
+    {
+      "id": "economy-chart",
+      "description": "Abstract financial growth visualization",
+      "imageUrl": "https://picsum.photos/seed/economy/800/600",
+      "imageHint": "data growth"
+    }
+  ]
+}
