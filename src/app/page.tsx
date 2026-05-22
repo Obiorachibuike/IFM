@@ -24,9 +24,9 @@ export default function Home() {
 
           <div className="hidden lg:flex items-center gap-6">
             <a href="#" className="text-xs font-semibold text-primary">Home</a>
-            <a href="#architect" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Game</a>
-            <a href="#" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Genesis</a>
-            <a href="#" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Token</a>
+            <a href="#game" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Game</a>
+            <a href="#genesis" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Genesis</a>
+            <a href="#economy" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">Token</a>
             <a href="#" className="text-xs font-semibold text-white/70 hover:text-white transition-colors">About</a>
           </div>
 
@@ -42,10 +42,16 @@ export default function Home() {
       </nav>
 
       <Hero />
-      <AboutIFM />
+      <div id="game">
+        <AboutIFM />
+      </div>
+      <div id="economy">
+        <EconomyDashboard />
+      </div>
+      <div id="genesis">
+        <GenesisGallery />
+      </div>
       <ClubArchitect />
-      <EconomyDashboard />
-      <GenesisGallery />
       <Roadmap />
       <Footer />
     </main>
