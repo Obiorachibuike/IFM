@@ -30,7 +30,6 @@ function FormattedContent({ content, accentColor = "primary" }: { content: strin
               )}
               style={{ animationDelay: `${index * 150}ms` }}
             >
-               {/* Subtle gradient background on hover */}
                <div className={cn(
                  "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none",
                  accentColor === "primary" 
@@ -89,7 +88,6 @@ export function ClubArchitect() {
 
   return (
     <section id="architect" className="py-32 bg-background relative overflow-hidden">
-      {/* Background Decorative Elements */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/5 blur-[100px] rounded-full pointer-events-none translate-y-1/2 -translate-x-1/2" />
       
@@ -137,7 +135,7 @@ export function ClubArchitect() {
                     : "bg-primary text-black hover:bg-primary/90 shadow-[0_0_40px_rgba(232,139,23,0.2)] hover:shadow-[0_0_60px_rgba(232,139,23,0.3)] hover:-translate-y-1"
                 )}
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:animate-[shimmer_2s_infinite] transition-transform" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:animate-shimmer transition-transform" />
                 <span className="flex items-center justify-center gap-3 relative z-10">
                   {loading ? <Loader2 className="size-5 animate-spin" /> : <Zap className="size-5 fill-current" />}
                   {loading ? "Constructing Identity..." : "Initialize Architecture"}
@@ -216,14 +214,6 @@ export function ClubArchitect() {
           </div>
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes shimmer {
-          100% {
-            transform: translateX(100%);
-          }
-        }
-      `}</style>
     </section>
   );
 }
