@@ -1,10 +1,13 @@
+
 "use client";
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowLeftRight, ArrowUp, Trophy, ShoppingCart, Coins, ChevronRight } from "lucide-react";
+import { ArrowLeftRight, ArrowUp, Trophy, ShoppingCart, Coins, ChevronRight, PieChart as ChartIcon } from "lucide-react";
 import Image from "next/image";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { Pie, PieChart, Cell, ResponsiveContainer } from "recharts";
 
 const tokenUtilities = [
   {
@@ -59,6 +62,20 @@ const tokenUtilities = [
   }
 ];
 
+const distributionData = [
+  { name: "Ecosystem Rewards", value: 40, color: "hsl(var(--primary))" },
+  { name: "Public Sale", value: 20, color: "hsl(var(--brand-blue))" },
+  { name: "Liquidity", value: 15, color: "hsl(var(--accent))" },
+  { name: "Team & Advisors", value: 15, color: "#9B51E0" },
+  { name: "Staking", value: 10, color: "#10B981" },
+];
+
+const chartConfig = {
+  value: {
+    label: "Allocation",
+  },
+} satisfies import("@/components/ui/chart").ChartConfig;
+
 export function EconomyDashboard() {
   const tokenImg = PlaceHolderImages.find(img => img.id === 'token-visual');
 
@@ -107,6 +124,58 @@ export function EconomyDashboard() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             </div>
           </Reveal>
+        </div>
+
+        {/* Tokenomics Distribution Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-32 bg-white/[0.02] border border-white/5 rounded-[3rem] p-12 backdrop-blur-md">
+           <Reveal direction="right" className="space-y-8">
+              <div className="flex items-center gap-4">
+                <div className="size-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+                  <ChartIcon className="size-6 text-primary" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Tokenomics</span>
+                  <h3 className="text-3xl font-headline font-bold text-white">Supply Distribution</h3>
+                </div>
+              </div>
+              <p className="text-white/40 font-medium leading-relaxed">
+                A sustainable economic model designed for multi-year stability and player rewards. 40% of all supply is locked for ecosystem incentives.
+              </p>
+              <div className="space-y-4">
+                {distributionData.map((item, idx) => (
+                  <div key={idx} className="flex items-center justify-between group">
+                    <div className="flex items-center gap-3">
+                      <div className="size-2 rounded-full" style={{ backgroundColor: item.color }} />
+                      <span className="text-sm font-bold text-white/60 group-hover:text-white transition-colors">{item.name}</span>
+                    </div>
+                    <span className="text-sm font-black text-white">{item.value}%</span>
+                  </div>
+                ))}
+              </div>
+           </Reveal>
+
+           <Reveal direction="left" className="h-[300px] w-full">
+              <ChartContainer config={chartConfig} className="h-full w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <Pie
+                      data={distributionData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={100}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {distributionData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} stroke="rgba(255,255,255,0.05)" />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+              </ChartContainer>
+           </Reveal>
         </div>
 
         {/* Bottom Section: Token Utility Cards */}
