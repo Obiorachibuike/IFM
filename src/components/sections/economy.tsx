@@ -1,8 +1,7 @@
-
 "use client";
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowLeftRight, ArrowUp, Trophy, ShoppingCart, Coins, ChevronRight, PieChart as ChartIcon } from "lucide-react";
+import { ArrowLeftRight, ArrowUp, Trophy, ShoppingCart, Coins, ChevronRight, PieChart as ChartIcon, Terminal, Link2, Globe } from "lucide-react";
 import Image from "next/image";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
@@ -12,229 +11,182 @@ import { Pie, PieChart, Cell, ResponsiveContainer } from "recharts";
 const tokenUtilities = [
   {
     icon: <ArrowLeftRight className="size-5" />,
-    label: "Player Transfers",
-    description: "Trade players on the global marketplace with absolute transparency.",
+    label: "On-Chain Transfers",
+    description: "Global manager marketplace with absolute ledger transparency.",
     borderColor: "border-orange-500/20",
     iconColor: "text-orange-500",
     iconBg: "bg-orange-500/10",
-    hoverGlow: "hover:shadow-[0_0_40px_rgba(232,139,23,0.1)]",
-    hoverBorder: "hover:border-orange-500/50"
   },
   {
     icon: <ArrowUp className="size-5" />,
-    label: "Club Upgrades",
-    description: "Enhance facilities and stadiums to boost performance.",
+    label: "System Upgrades",
+    description: "Enhance facility infrastructure and squad neural development.",
     borderColor: "border-blue-500/20",
     iconColor: "text-blue-500",
     iconBg: "bg-blue-500/10",
-    hoverGlow: "hover:shadow-[0_0_40px_rgba(59,130,246,0.1)]",
-    hoverBorder: "hover:border-blue-500/50"
   },
   {
     icon: <Trophy className="size-5" />,
-    label: "Tournament Entry",
-    description: "Compete in high-stakes tournaments for massive rewards.",
+    label: "Protocol Entry",
+    description: "Access high-stakes tournament tiers for massive yield.",
     borderColor: "border-yellow-500/20",
     iconColor: "text-yellow-500",
     iconBg: "bg-yellow-500/10",
-    hoverGlow: "hover:shadow-[0_0_40px_rgba(234,179,8,0.1)]",
-    hoverBorder: "hover:border-yellow-500/50"
-  },
-  {
-    icon: <ShoppingCart className="size-5" />,
-    label: "Marketplace",
-    description: "Purchase exclusive digital assets and manager perks.",
-    borderColor: "border-emerald-500/20",
-    iconColor: "text-emerald-500",
-    iconBg: "bg-emerald-500/10",
-    hoverGlow: "hover:shadow-[0_0_40px_rgba(16,185,129,0.1)]",
-    hoverBorder: "hover:border-emerald-500/50"
-  },
-  {
-    icon: <Coins className="size-5" />,
-    label: "Ecosystem Rewards",
-    description: "Earn tokens through performance and loyalty.",
-    borderColor: "border-purple-500/20",
-    iconColor: "text-purple-500",
-    iconBg: "bg-purple-500/10",
-    hoverGlow: "hover:shadow-[0_0_40px_rgba(168,85,247,0.1)]",
-    hoverBorder: "hover:border-purple-500/50"
   }
 ];
 
 const distributionData = [
-  { name: "Ecosystem Rewards", value: 40, color: "hsl(var(--primary))" },
-  { name: "Public Sale", value: 20, color: "hsl(var(--brand-blue))" },
-  { name: "Liquidity", value: 15, color: "hsl(var(--accent))" },
-  { name: "Team & Advisors", value: 15, color: "#9B51E0" },
-  { name: "Staking", value: 10, color: "#10B981" },
+  { name: "Ecosystem Yield", value: 40, color: "hsl(var(--primary))" },
+  { name: "Public Allocation", value: 20, color: "hsl(var(--brand-blue))" },
+  { name: "Liquidity Pool", value: 15, color: "hsl(var(--accent))" },
+  { name: "Protocol Core", value: 15, color: "#9B51E0" },
+  { name: "Staking Node", value: 10, color: "#10B981" },
 ];
 
-const chartConfig = {
-  value: {
-    label: "Allocation",
-  },
-} satisfies import("@/components/ui/chart").ChartConfig;
+const txFeed = [
+  { type: 'MINT', asset: 'ELITE #241', price: '1,200 IFM', time: '2s ago' },
+  { type: 'TRANSFER', asset: 'SQUAD PACK', price: '500 IFM', time: '14s ago' },
+  { type: 'STAKE', asset: 'MANAGER NODE', price: '10,000 IFM', time: '1m ago' },
+];
 
 export function EconomyDashboard() {
   const tokenImg = PlaceHolderImages.find(img => img.id === 'token-visual');
 
   return (
-    <section className="py-24 relative">
+    <section id="economy" className="py-32 relative">
       <div className="container px-4 mx-auto">
-        {/* Top Section: The Engine */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-32">
           <Reveal direction="right">
-            <div className="relative group">
-              <div className="p-12 rounded-[2.5rem] bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 relative z-10 space-y-10 shadow-2xl hover:border-primary/20 transition-all duration-700">
-                <div className="space-y-6">
-                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">IFM Token</span>
-                  <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight text-white">
-                    The <span className="text-gradient-primary">engine of the ecosystem.</span>
-                  </h2>
-                  <p className="text-white/40 text-lg leading-relaxed max-w-md font-medium">
-                    Powers transfers, upgrades, competitions, marketplace activity, and the wider platform economic loop.
-                  </p>
+            <div className="space-y-12">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Terminal className="size-5 text-primary" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.5em] text-primary">Protocol Economy</span>
                 </div>
-
-                {/* Total Supply Card */}
-                <div className="p-10 rounded-[2rem] bg-white/[0.02] border border-white/5 space-y-2 hover:bg-white/[0.05] transition-all group/stat cursor-default">
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/30">Total Supply</span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-7xl font-headline font-bold text-gradient-primary group-hover:scale-110 transition-transform origin-left duration-500">10B</span>
-                  </div>
-                  <p className="text-[10px] text-white/10 font-bold uppercase tracking-widest pt-2">IFM fixed supply protocol</p>
-                </div>
+                <h2 className="text-6xl md:text-8xl font-headline font-bold leading-[0.9] tracking-tighter text-white">
+                  THE <span className="text-gradient-primary">LEDGER</span> ENGINE.
+                </h2>
+                <p className="text-white/40 text-xl font-medium leading-relaxed max-w-lg border-l-2 border-primary/20 pl-8">
+                  A fixed-supply utility protocol powering every neural simulation and asset movement in the IFM ecosystem.
+                </p>
               </div>
-              <div className="absolute -inset-4 bg-primary/5 blur-3xl -z-0 opacity-50 group-hover:opacity-100 transition-opacity duration-1000" />
+
+              {/* Transaction HUD */}
+              <div className="p-8 rounded-[2.5rem] bg-black/40 border border-white/5 backdrop-blur-3xl space-y-6">
+                 <div className="flex items-center justify-between">
+                    <span className="text-[9px] font-black text-white/20 uppercase tracking-widest">Live Protocol Feed</span>
+                    <div className="flex items-center gap-1.5">
+                       <div className="size-1.5 rounded-full bg-green-500 animate-pulse" />
+                       <span className="text-[9px] font-bold text-green-500/60 uppercase">Realtime</span>
+                    </div>
+                 </div>
+                 <div className="space-y-3">
+                    {txFeed.map((tx, i) => (
+                      <div key={i} className="flex items-center justify-between p-4 rounded-xl bg-white/[0.02] border border-white/5 group hover:border-primary/20 transition-all">
+                        <div className="flex items-center gap-4">
+                           <span className="text-[10px] font-black text-primary bg-primary/10 px-2 py-0.5 rounded uppercase">{tx.type}</span>
+                           <span className="text-xs font-bold text-white/60">{tx.asset}</span>
+                        </div>
+                        <div className="flex flex-col items-end">
+                           <span className="text-xs font-bold text-white">{tx.price}</span>
+                           <span className="text-[9px] font-bold text-white/20">{tx.time}</span>
+                        </div>
+                      </div>
+                    ))}
+                 </div>
+              </div>
             </div>
           </Reveal>
 
-          <Reveal direction="left" rotate={-5} scale={0.9} className="relative">
-            <div className="relative aspect-[16/10] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.5)] group animate-float">
-              {tokenImg?.imageUrl && (
-                <Image 
-                  src={tokenImg.imageUrl} 
-                  alt="IFM Token" 
-                  fill 
-                  className="object-cover group-hover:scale-110 transition-transform duration-[3s]"
-                  data-ai-hint="blue coins"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            </div>
+          <Reveal direction="left" className="relative">
+             <div className="relative aspect-square rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl group animate-float">
+                {tokenImg?.imageUrl && (
+                  <Image 
+                    src={tokenImg.imageUrl} 
+                    alt="IFM Token" 
+                    fill 
+                    className="object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700"
+                    data-ai-hint="blue coins"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                   <div className="size-48 rounded-full border border-primary/20 animate-ping opacity-20" />
+                </div>
+             </div>
           </Reveal>
         </div>
 
-        {/* Tokenomics Distribution Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-32 bg-white/[0.02] border border-white/5 rounded-[3rem] p-12 backdrop-blur-md">
-           <Reveal direction="right" className="space-y-8">
-              <div className="flex items-center gap-4">
-                <div className="size-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-                  <ChartIcon className="size-6 text-primary" />
-                </div>
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Tokenomics</span>
-                  <h3 className="text-3xl font-headline font-bold text-white">Supply Distribution</h3>
-                </div>
+        {/* Tokenomics HUD */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-32">
+           <Reveal direction="up" className="lg:col-span-4 p-10 rounded-[2.5rem] bg-black/40 border border-white/5 backdrop-blur-3xl space-y-8">
+              <div className="space-y-2">
+                 <span className="text-[10px] font-black text-primary uppercase tracking-[0.4em]">Node Allocation</span>
+                 <h3 className="text-3xl font-headline font-bold text-white">Supply Architecture</h3>
               </div>
-              <p className="text-white/40 font-medium leading-relaxed">
-                A sustainable economic model designed for multi-year stability and player rewards. 40% of all supply is locked for ecosystem incentives.
-              </p>
               <div className="space-y-4">
-                {distributionData.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between group">
-                    <div className="flex items-center gap-3">
-                      <div className="size-2 rounded-full" style={{ backgroundColor: item.color }} />
-                      <span className="text-sm font-bold text-white/60 group-hover:text-white transition-colors">{item.name}</span>
-                    </div>
-                    <span className="text-sm font-black text-white">{item.value}%</span>
-                  </div>
-                ))}
+                 {distributionData.map((item, i) => (
+                   <div key={i} className="flex items-center justify-between group">
+                      <div className="flex items-center gap-3">
+                        <div className="size-2.5 rounded-sm" style={{ backgroundColor: item.color }} />
+                        <span className="text-sm font-bold text-white/40 group-hover:text-white transition-colors">{item.name}</span>
+                      </div>
+                      <span className="text-sm font-black text-white">{item.value}%</span>
+                   </div>
+                 ))}
               </div>
            </Reveal>
 
-           <Reveal direction="left" className="h-[300px] w-full">
-              <ChartContainer config={chartConfig} className="h-full w-full">
+           <Reveal direction="up" delay={0.2} className="lg:col-span-8 p-10 rounded-[2.5rem] bg-black/40 border border-white/5 backdrop-blur-3xl flex items-center justify-center min-h-[400px]">
+              <div className="w-full h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <ChartTooltip content={<ChartTooltipContent />} />
                     <Pie
                       data={distributionData}
                       cx="50%"
                       cy="50%"
-                      innerRadius={60}
-                      outerRadius={100}
-                      paddingAngle={5}
+                      innerRadius={80}
+                      outerRadius={120}
+                      paddingAngle={8}
                       dataKey="value"
                     >
                       {distributionData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} stroke="rgba(255,255,255,0.05)" />
+                        <Cell key={`cell-${index}`} fill={entry.color} stroke="none" />
                       ))}
                     </Pie>
+                    <ChartTooltip content={<ChartTooltipContent hideLabel />} />
                   </PieChart>
                 </ResponsiveContainer>
-              </ChartContainer>
+              </div>
            </Reveal>
         </div>
 
-        {/* Bottom Section: Token Utility Cards */}
-        <div className="space-y-12">
-          <Reveal className="space-y-6 text-center lg:text-left">
-            <div className="flex items-center justify-center lg:justify-start gap-4">
-              <div className="h-px w-10 bg-primary/40" />
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Token Utility</span>
-              <div className="h-px w-10 bg-primary/40" />
-            </div>
-            <h2 className="text-5xl font-headline font-bold leading-[1.1] text-white">
-              Every action inside IFM is<br /><span className="text-gradient">powered by the token.</span>
-            </h2>
-          </Reveal>
-
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tokenUtilities.map((utility, idx) => (
-              <StaggerItem key={idx}>
-                <div 
-                  className={cn(
-                    "group relative p-8 rounded-[2rem] bg-[#0F0F0F]/60 backdrop-blur-sm border transition-all duration-500 cursor-pointer h-full",
-                    utility.borderColor,
-                    utility.hoverBorder,
-                    utility.hoverGlow
-                  )}
-                >
-                  <div className="space-y-6 relative z-10">
-                    <div className={cn(
-                      "size-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-500 border border-white/5",
-                      utility.iconBg,
-                      utility.iconColor
-                    )}>
-                      {utility.icon}
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <h4 className="text-lg font-headline font-bold text-white tracking-tight">{utility.label}</h4>
-                        <ChevronRight className={cn(
-                          "size-4 transition-all duration-500 group-hover:translate-x-1 opacity-20 group-hover:opacity-100",
-                          utility.iconColor
-                        )} />
+        {/* Action Grid */}
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
+           {tokenUtilities.map((utility, i) => (
+             <StaggerItem key={i}>
+                <div className={cn(
+                  "p-10 rounded-[2.5rem] bg-[#0A0A0A]/60 backdrop-blur-3xl border transition-all duration-700 group cursor-pointer",
+                  utility.borderColor,
+                  "hover:shadow-[0_0_40px_rgba(255,255,255,0.02)]"
+                )}>
+                   <div className="space-y-8 relative z-10">
+                      <div className={cn(
+                        "size-14 rounded-2xl flex items-center justify-center transition-transform duration-700 group-hover:scale-110",
+                        utility.iconBg,
+                        utility.iconColor
+                      )}>
+                        {utility.icon}
                       </div>
-                      <p className="text-sm text-white/40 leading-relaxed font-medium">
-                        {utility.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Subtle inner gradient on hover */}
-                  <div className={cn(
-                    "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2rem] pointer-events-none",
-                    "bg-gradient-to-br from-white/[0.02] via-transparent to-transparent"
-                  )} />
+                      <div className="space-y-3">
+                         <h4 className="text-2xl font-headline font-bold text-white tracking-tight">{utility.label}</h4>
+                         <p className="text-sm text-white/40 leading-relaxed font-medium">{utility.description}</p>
+                      </div>
+                   </div>
                 </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
+             </StaggerItem>
+           ))}
+        </StaggerContainer>
       </div>
     </section>
   );

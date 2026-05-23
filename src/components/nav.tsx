@@ -2,15 +2,22 @@
 
 import { useWaitlist } from "@/components/waitlist-context";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Menu, X, Shield, Cpu, Wallet } from "lucide-react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export function Nav() {
   const { openWaitlist } = useWaitlist();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -29,16 +36,23 @@ export function Nav() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5 h-20">
+    <nav className={cn(
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-20",
+      scrolled ? "bg-black/90 backdrop-blur-2xl border-b border-white/10" : "bg-transparent"
+    )}>
       <div className="container px-4 mx-auto h-full flex items-center justify-between">
         {/* Logo Section */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="size-10 rounded-xl bg-[#1A1A1A] border border-primary/20 flex items-center justify-center shadow-lg group-hover:border-primary/50 transition-all duration-500">
-            <span className="text-xs font-black text-primary tracking-tight">IFM</span>
+          <div className="size-11 rounded-2xl bg-[#0F0F0F] border border-primary/20 flex items-center justify-center shadow-[0_0_20px_rgba(232,139,23,0.1)] group-hover:border-primary/50 transition-all duration-500 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
+            <span className="text-[11px] font-black text-primary tracking-tighter relative z-10">IFM</span>
           </div>
           <div className="flex flex-col justify-center">
-            <span className="text-[8px] text-white/40 uppercase tracking-[0.3em] font-black leading-none mb-1 group-hover:text-primary/60 transition-colors">Official</span>
-            <span className="text-sm font-bold tracking-tight text-white leading-none group-hover:text-white/90">Invincible FM</span>
+            <div className="flex items-center gap-1.5">
+               <span className="text-[7px] text-primary/60 uppercase tracking-[0.4em] font-black leading-none">System Online</span>
+               <div className="size-1 rounded-full bg-green-500 animate-pulse" />
+            </div>
+            <span className="text-base font-bold tracking-tighter text-white leading-tight">INVINCIBLE FM</span>
           </div>
         </Link>
 
@@ -49,14 +63,15 @@ export function Nav() {
               key={link.name}
               href={link.href}
               className={cn(
-                "text-[11px] font-bold uppercase tracking-[0.2em] transition-colors relative",
-                isActive(link.href) ? "text-primary" : "text-white/60 hover:text-white"
+                "text-[10px] font-black uppercase tracking-[0.3em] transition-all relative group/link",
+                isActive(link.href) ? "text-primary" : "text-white/40 hover:text-white"
               )}
             >
               {link.name}
-              {isActive(link.href) && (
-                <span className="absolute -bottom-1 left-0 w-full h-px bg-primary" />
-              )}
+              <span className={cn(
+                "absolute -bottom-2 left-0 h-[2px] bg-primary transition-all duration-500",
+                isActive(link.href) ? "w-full" : "w-0 group-hover/link:w-1/2"
+              )} />
             </Link>
           ))}
         </div>
@@ -64,17 +79,16 @@ export function Nav() {
         {/* Action Buttons */}
         <div className="flex items-center gap-3">
           <div className="hidden md:flex items-center gap-3">
-            <Link 
-              href="/genesis"
-              className="px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all text-white"
-            >
-              Genesis
-            </Link>
+            <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.03] border border-white/5 text-[9px] font-bold text-white/40 uppercase tracking-widest">
+              <Cpu className="size-3 text-primary/60" />
+              <span>Mainnet</span>
+            </div>
             <button 
               onClick={openWaitlist}
-              className="px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] bg-primary text-black rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.3)]"
+              className="flex items-center gap-3 px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] bg-primary text-black rounded-xl hover:bg-primary/90 transition-all shadow-[0_0_40px_rgba(232,139,23,0.2)] group"
             >
-              Join Waitlist
+              <Wallet className="size-3.5 group-hover:rotate-12 transition-transform" />
+              Connect Wallet
             </button>
           </div>
           
@@ -90,34 +104,27 @@ export function Nav() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-20 left-0 right-0 bg-[#0A0A0A] border-b border-white/10 p-6 animate-in slide-in-from-top duration-300">
-          <div className="flex flex-col gap-6">
+        <div className="lg:hidden absolute top-20 left-0 right-0 bg-[#0A0A0A] border-b border-white/10 p-8 animate-in slide-in-from-top duration-500 backdrop-blur-3xl">
+          <div className="flex flex-col gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
-                  "text-xs font-bold uppercase tracking-[0.2em]",
-                  isActive(link.href) ? "text-primary" : "text-white/60"
+                  "text-xs font-black uppercase tracking-[0.3em]",
+                  isActive(link.href) ? "text-primary" : "text-white/40"
                 )}
               >
                 {link.name}
               </Link>
             ))}
-            <div className="flex flex-col gap-3 pt-4 border-t border-white/5">
-              <Link 
-                href="/genesis"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full py-4 text-center text-[10px] font-black uppercase tracking-[0.2em] bg-white/5 border border-white/10 rounded-xl text-white"
-              >
-                Genesis
-              </Link>
+            <div className="flex flex-col gap-4 pt-6 border-t border-white/5">
               <button 
                 onClick={() => { openWaitlist(); setIsMobileMenuOpen(false); }}
-                className="w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] bg-primary text-black rounded-xl"
+                className="w-full py-5 text-[10px] font-black uppercase tracking-[0.2em] bg-primary text-black rounded-xl"
               >
-                Join Waitlist
+                Access Genesis
               </button>
             </div>
           </div>

@@ -47,6 +47,22 @@
   }
 }
 
+/* Futuristic Scanline Effect */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  z-index: 100;
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
 @keyframes backgroundMove {
   0% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
   100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 60px; }
@@ -75,18 +91,6 @@
 }
 .glow-primary:hover {
   box-shadow: 0 0 40px rgba(232, 139, 23, 0.25);
-}
-.glow-primary:active {
-  box-shadow: 0 0 10px rgba(232, 139, 23, 0.4);
-  transform: scale(0.98);
-}
-
-.glow-blue {
-  @apply transition-all duration-300;
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
-}
-.glow-blue:hover {
-  box-shadow: 0 0 40px rgba(59, 130, 246, 0.25);
 }
 
 @keyframes marquee {
@@ -123,6 +127,21 @@
 
 .animate-shimmer {
   animation: shimmer 2.5s infinite;
+}
+
+/* HUD Scanning Effect */
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.hud-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(232, 139, 23, 0.5), transparent);
+  animation: scan 4s linear infinite;
 }
 
 /* Custom scrollbar */
