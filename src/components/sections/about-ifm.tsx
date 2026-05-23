@@ -204,27 +204,27 @@ export function AboutIFM() {
             <div className="space-y-8">
               <div className="flex items-center gap-3">
                  <motion.div 
-                    initial={{ width: 0, opacity: 0 }}
-                    whileInView={{ width: 40, opacity: 1 }}
+                    initial={{ scaleX: 0, originX: 1, opacity: 0 }}
+                    whileInView={{ scaleX: 1, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1.2 }}
-                    className="h-px bg-primary/40" 
+                    transition={{ duration: 1.5, ease: "easeOut" }}
+                    className="h-px w-10 bg-primary/40" 
                  />
                  <motion.span 
                     initial={{ scale: 0.8, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1.0, delay: 0.2 }}
+                    transition={{ duration: 1.2, delay: 0.2 }}
                     className="text-[10px] font-black uppercase tracking-[0.4em] text-primary"
                  >
                     The Game
                  </motion.span>
                  <motion.div 
-                    initial={{ width: 0, opacity: 0 }}
-                    whileInView={{ width: 40, opacity: 1 }}
+                    initial={{ scaleX: 0, originX: 0, opacity: 0 }}
+                    whileInView={{ scaleX: 1, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1.2 }}
-                    className="h-px bg-primary/40" 
+                    transition={{ duration: 1.5, ease: "easeOut" }}
+                    className="h-px w-10 bg-primary/40" 
                  />
               </div>
               <Reveal direction="right" delay={0.2} duration={1.2}>

@@ -40,7 +40,7 @@ export function VisionSection() {
   return (
     <section id="vision" className="py-24 relative overflow-hidden">
       <div className="container px-4 mx-auto">
-        {/* Header matching screenshot */}
+        {/* Header with refined intersection animations */}
         <div ref={headerRef} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20">
           <div className="max-w-2xl space-y-6">
             <div className="flex items-center gap-3">
@@ -48,7 +48,7 @@ export function VisionSection() {
                 initial={{ scaleX: 0, originX: 1, opacity: 0 }}
                 animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
                 transition={{ duration: 1.5, ease: "easeOut" }}
-                className="h-[1px] w-6 bg-primary/40" 
+                className="h-[1px] w-10 bg-primary/40" 
               />
               <motion.span 
                 initial={{ scale: 0.8, opacity: 0 }}
@@ -62,7 +62,7 @@ export function VisionSection() {
                 initial={{ scaleX: 0, originX: 0, opacity: 0 }}
                 animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
                 transition={{ duration: 1.5, ease: "easeOut" }}
-                className="h-[1px] w-6 bg-primary/40" 
+                className="h-[1px] w-10 bg-primary/40" 
               />
             </div>
             <Reveal direction="right" delay={0.3} duration={1.2}>
@@ -83,7 +83,7 @@ export function VisionSection() {
           </Reveal>
         </div>
 
-        {/* Pillars matching screenshot layout and card style */}
+        {/* Pillars sliding in from the left (direction="right") */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {visionPillars.map((pillar, idx) => (
             <Reveal key={pillar.id} direction="right" delay={0.2 * idx} distance={40} duration={1.2}>
