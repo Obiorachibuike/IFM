@@ -20,7 +20,7 @@ export const Reveal = ({
   width = "100%", 
   className, 
   delay = 0.2,
-  duration = 0.6,
+  duration = 1.2, // Increased default duration from 0.6
   direction = "up",
   distance = 40,
   rotate = 0,
@@ -79,7 +79,7 @@ export const StaggerContainer = ({ children, delay = 0, className }: { children:
       variants={{
         visible: {
           transition: {
-            staggerChildren: 0.1,
+            staggerChildren: 0.15, // Slightly slowed stagger
             delayChildren: delay,
           },
         },
@@ -96,7 +96,7 @@ export const StaggerItem = ({ children, className }: { children: React.ReactNode
     <motion.div
       variants={{
         hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }, // Increased item duration
       }}
       className={className}
     >

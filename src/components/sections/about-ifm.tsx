@@ -134,13 +134,13 @@ export function AboutIFM() {
              <motion.div 
                 initial={{ scaleX: 0, originX: 1, opacity: 0 }}
                 animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.8, ease: "easeOut" }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
                 className="h-px w-10 bg-primary/40" 
              />
              <motion.span 
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={isHeaderInView ? { scale: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.6, delay: 0.2 }}
+                transition={{ duration: 1.2, delay: 0.2 }}
                 className="text-[10px] font-black uppercase tracking-[0.4em] text-primary"
              >
                 Core Foundation
@@ -148,17 +148,17 @@ export function AboutIFM() {
              <motion.div 
                 initial={{ scaleX: 0, originX: 0, opacity: 0 }}
                 animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.8, ease: "easeOut" }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
                 className="h-px w-10 bg-primary/40" 
              />
           </div>
-          <Reveal delay={0.3} scale={0.95} duration={0.8}>
+          <Reveal delay={0.3} scale={0.95} duration={1.2}>
             <h2 className="text-5xl md:text-7xl font-headline font-bold leading-[1.1] text-white">
               A football manager brand with a <br />
               <span className="text-gradient-primary">real ownership layer.</span>
             </h2>
           </Reveal>
-          <Reveal delay={0.5} direction="up" distance={20}>
+          <Reveal delay={0.5} direction="up" distance={20} duration={1.2}>
             <p className="text-white/40 text-lg font-medium max-w-2xl mx-auto leading-relaxed">
               Football-first gameplay. A competitive ecosystem. <br />
               An economy that rewards management ambition.
@@ -168,7 +168,7 @@ export function AboutIFM() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 text-left">
           {mainFeatures.map((feature, idx) => (
-            <Reveal key={idx} direction="right" delay={0.1 * idx} distance={50}>
+            <Reveal key={idx} direction="right" delay={0.2 * idx} distance={50} duration={1.2}>
               <div className={cn(
                 "group relative p-10 rounded-[2.5rem] bg-[#0A0A0A]/60 backdrop-blur-md border transition-all duration-500 cursor-pointer h-full",
                 feature.borderColor,
@@ -207,14 +207,14 @@ export function AboutIFM() {
                     initial={{ width: 0, opacity: 0 }}
                     whileInView={{ width: 40, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 1.2 }}
                     className="h-px bg-primary/40" 
                  />
                  <motion.span 
                     initial={{ scale: 0.8, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                    transition={{ duration: 1.0, delay: 0.2 }}
                     className="text-[10px] font-black uppercase tracking-[0.4em] text-primary"
                  >
                     The Game
@@ -223,21 +223,21 @@ export function AboutIFM() {
                     initial={{ width: 0, opacity: 0 }}
                     whileInView={{ width: 40, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 1.2 }}
                     className="h-px bg-primary/40" 
                  />
               </div>
-              <Reveal direction="right" delay={0.2}>
+              <Reveal direction="right" delay={0.2} duration={1.2}>
                 <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight text-white">
                   Football-first gameplay at the <span className="text-gradient-blue">core of the platform.</span>
                 </h2>
               </Reveal>
-              <Reveal direction="right" delay={0.4}>
+              <Reveal direction="right" delay={0.4} duration={1.2}>
                 <p className="text-white/40 text-lg leading-relaxed font-medium max-w-lg">
                   IFM is a management experience built around squad building, progression, tactics, and long-term club growth.
                 </p>
               </Reveal>
-              <Reveal direction="up" delay={0.6}>
+              <Reveal direction="up" delay={0.6} duration={1.2}>
                 <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-[0.2em] text-[11px] px-10 py-7 shadow-[0_0_40px_rgba(232,139,23,0.3)] transition-all hover:scale-105 active:scale-95">
                   Learn More <ChevronRight className="ml-2 size-4" />
                 </Button>
@@ -247,7 +247,7 @@ export function AboutIFM() {
             {/* Feature List Cards */}
             <div className="space-y-4">
               {gameplayDetails.map((item, idx) => (
-                <Reveal key={idx} direction="right" delay={0.1 * idx} distance={30}>
+                <Reveal key={idx} direction="right" delay={0.2 * idx} distance={30} duration={1.2}>
                   <div className={cn(
                     "p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-sm border flex gap-8 items-start transition-all duration-500 group cursor-pointer",
                     item.borderColor,
@@ -276,7 +276,7 @@ export function AboutIFM() {
           </div>
 
           <div className="relative">
-            <Reveal direction="left" delay={0.3} className="sticky top-32">
+            <Reveal direction="left" delay={0.3} className="sticky top-32" duration={1.5}>
               <div className="relative group">
                 <div className="relative aspect-[16/10] rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.5)]">
                   {gameplayImg?.imageUrl && (

@@ -47,13 +47,13 @@ export function VisionSection() {
               <motion.div 
                 initial={{ scaleX: 0, originX: 1, opacity: 0 }}
                 animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.8, ease: "easeOut" }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
                 className="h-[1px] w-6 bg-primary/40" 
               />
               <motion.span 
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={isHeaderInView ? { scale: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.6, delay: 0.2 }}
+                transition={{ duration: 1.2, delay: 0.2 }}
                 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60"
               >
                 ABOUT IFM
@@ -61,22 +61,22 @@ export function VisionSection() {
               <motion.div 
                 initial={{ scaleX: 0, originX: 0, opacity: 0 }}
                 animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
-                transition={{ duration: 0.8, ease: "easeOut" }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
                 className="h-[1px] w-6 bg-primary/40" 
               />
             </div>
-            <Reveal direction="right" delay={0.3}>
+            <Reveal direction="right" delay={0.3} duration={1.2}>
               <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
                 Vision, credibility, and <span className="text-primary">real ambition.</span>
               </h2>
             </Reveal>
-            <Reveal direction="right" delay={0.5}>
+            <Reveal direction="right" delay={0.5} duration={1.2}>
               <p className="text-white/40 text-sm md:text-base font-medium max-w-lg leading-relaxed">
                 IFM is not a loose concept. It is a serious football gaming ecosystem with a defined structure.
               </p>
             </Reveal>
           </div>
-          <Reveal direction="up" delay={0.7}>
+          <Reveal direction="up" delay={0.7} duration={1.2}>
             <Button className="rounded-full px-8 py-6 bg-white/5 border border-white/10 hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
               Meet The Project
             </Button>
@@ -86,7 +86,7 @@ export function VisionSection() {
         {/* Pillars matching screenshot layout and card style */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {visionPillars.map((pillar, idx) => (
-            <Reveal key={pillar.id} direction="right" delay={0.1 * idx} distance={40}>
+            <Reveal key={pillar.id} direction="right" delay={0.2 * idx} distance={40} duration={1.2}>
               <div className={cn(
                 "p-8 rounded-[2rem] bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 h-full flex flex-col space-y-6 transition-all hover:bg-white/[0.02]",
                 "border-l-4", pillar.borderColor
