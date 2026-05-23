@@ -8,6 +8,7 @@ import { VisionSection } from "@/components/sections/vision";
 import { Trophy, Users, Shield, Rocket, Target, Globe } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 const values = [
   {

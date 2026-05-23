@@ -5,21 +5,17 @@ import { Footer } from "@/components/sections/footer";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/reveal";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { 
-  LayoutDashboard, 
-  Users, 
-  Target, 
+  Play, 
   TrendingUp, 
   Zap, 
   Shield, 
-  Play, 
-  ChevronRight,
   Database,
   Cpu
 } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { cn } from "@/lib/utils";
 
 const features = [
   {
