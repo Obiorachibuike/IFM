@@ -1,11 +1,13 @@
 "use client";
 
-import { Trophy, Globe, Gem, Target, Play, Shield, Zap, TrendingUp, ChevronRight } from "lucide-react";
+import { Target, Shield, Zap, TrendingUp, ChevronRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { StaggerContainer, StaggerItem, Reveal } from "@/components/ui/reveal";
+import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const mainFeatures = [
   {
@@ -95,6 +97,8 @@ const gameplayDetails = [
 
 export function AboutIFM() {
   const gameplayImg = PlaceHolderImages.find(img => img.id === 'gameplay-preview');
+  const headerRef = useRef(null);
+  const isHeaderInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
     <div className="relative">
@@ -124,26 +128,47 @@ export function AboutIFM() {
       </div>
 
       {/* Intro Section */}
-      <section className="py-32 container px-4 mx-auto text-center">
-        <Reveal className="max-w-3xl mx-auto space-y-8">
+      <section className="py-32 container px-4 mx-auto text-center overflow-hidden">
+        <div ref={headerRef} className="max-w-3xl mx-auto space-y-8">
           <div className="flex items-center justify-center gap-3">
-             <div className="h-px w-10 bg-primary/40" />
-             <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Core Foundation</span>
-             <div className="h-px w-10 bg-primary/40" />
+             <motion.div 
+                initial={{ scaleX: 0, originX: 1, opacity: 0 }}
+                animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="h-px w-10 bg-primary/40" 
+             />
+             <motion.span 
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={isHeaderInView ? { scale: 1, opacity: 1 } : {}}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-[10px] font-black uppercase tracking-[0.4em] text-primary"
+             >
+                Core Foundation
+             </motion.span>
+             <motion.div 
+                initial={{ scaleX: 0, originX: 0, opacity: 0 }}
+                animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="h-px w-10 bg-primary/40" 
+             />
           </div>
-          <h2 className="text-5xl md:text-7xl font-headline font-bold leading-[1.1] text-white">
-            A football manager brand with a <br />
-            <span className="text-gradient-primary">real ownership layer.</span>
-          </h2>
-          <p className="text-white/40 text-lg font-medium max-w-2xl mx-auto leading-relaxed">
-            Football-first gameplay. A competitive ecosystem. <br />
-            An economy that rewards management ambition.
-          </p>
-        </Reveal>
+          <Reveal delay={0.3} scale={0.95} duration={0.8}>
+            <h2 className="text-5xl md:text-7xl font-headline font-bold leading-[1.1] text-white">
+              A football manager brand with a <br />
+              <span className="text-gradient-primary">real ownership layer.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.5} direction="up" distance={20}>
+            <p className="text-white/40 text-lg font-medium max-w-2xl mx-auto leading-relaxed">
+              Football-first gameplay. A competitive ecosystem. <br />
+              An economy that rewards management ambition.
+            </p>
+          </Reveal>
+        </div>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-20 text-left">
           {mainFeatures.map((feature, idx) => (
-            <StaggerItem key={idx}>
+            <Reveal key={idx} direction="right" delay={0.1 * idx} distance={50}>
               <div className={cn(
                 "group relative p-10 rounded-[2.5rem] bg-[#0A0A0A]/60 backdrop-blur-md border transition-all duration-500 cursor-pointer h-full",
                 feature.borderColor,
@@ -165,39 +190,64 @@ export function AboutIFM() {
                     </p>
                   </div>
                 </div>
-                {/* Subtle inner gradient */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2.5rem] bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none" />
               </div>
-            </StaggerItem>
+            </Reveal>
           ))}
-        </StaggerContainer>
+        </div>
       </section>
 
       {/* Gameplay Showcase Section */}
       <section className="py-32 container px-4 mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
           <div className="space-y-12">
-            <Reveal className="space-y-8">
+            <div className="space-y-8">
               <div className="flex items-center gap-3">
-                 <div className="h-px w-10 bg-primary/40" />
-                 <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">The Game</span>
-                 <div className="h-px w-10 bg-primary/40" />
+                 <motion.div 
+                    initial={{ width: 0, opacity: 0 }}
+                    whileInView={{ width: 40, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="h-px bg-primary/40" 
+                 />
+                 <motion.span 
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className="text-[10px] font-black uppercase tracking-[0.4em] text-primary"
+                 >
+                    The Game
+                 </motion.span>
+                 <motion.div 
+                    initial={{ width: 0, opacity: 0 }}
+                    whileInView={{ width: 40, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="h-px bg-primary/40" 
+                 />
               </div>
-              <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight text-white">
-                Football-first gameplay at the <span className="text-gradient-blue">core of the platform.</span>
-              </h2>
-              <p className="text-white/40 text-lg leading-relaxed font-medium max-w-lg">
-                IFM is a management experience built around squad building, progression, tactics, and long-term club growth.
-              </p>
-              <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-[0.2em] text-[11px] px-10 py-7 shadow-[0_0_40px_rgba(232,139,23,0.3)] transition-all hover:scale-105 active:scale-95">
-                Learn More <ChevronRight className="ml-2 size-4" />
-              </Button>
-            </Reveal>
+              <Reveal direction="right" delay={0.2}>
+                <h2 className="text-5xl md:text-6xl font-headline font-bold leading-tight text-white">
+                  Football-first gameplay at the <span className="text-gradient-blue">core of the platform.</span>
+                </h2>
+              </Reveal>
+              <Reveal direction="right" delay={0.4}>
+                <p className="text-white/40 text-lg leading-relaxed font-medium max-w-lg">
+                  IFM is a management experience built around squad building, progression, tactics, and long-term club growth.
+                </p>
+              </Reveal>
+              <Reveal direction="up" delay={0.6}>
+                <Button className="rounded-full bg-primary hover:bg-primary/90 text-black font-black uppercase tracking-[0.2em] text-[11px] px-10 py-7 shadow-[0_0_40px_rgba(232,139,23,0.3)] transition-all hover:scale-105 active:scale-95">
+                  Learn More <ChevronRight className="ml-2 size-4" />
+                </Button>
+              </Reveal>
+            </div>
 
             {/* Feature List Cards */}
-            <StaggerContainer className="space-y-4">
+            <div className="space-y-4">
               {gameplayDetails.map((item, idx) => (
-                <StaggerItem key={idx}>
+                <Reveal key={idx} direction="right" delay={0.1 * idx} distance={30}>
                   <div className={cn(
                     "p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-sm border flex gap-8 items-start transition-all duration-500 group cursor-pointer",
                     item.borderColor,
@@ -220,13 +270,13 @@ export function AboutIFM() {
                       </p>
                     </div>
                   </div>
-                </StaggerItem>
+                </Reveal>
               ))}
-            </StaggerContainer>
+            </div>
           </div>
 
           <div className="relative">
-            <Reveal direction="left" className="sticky top-32">
+            <Reveal direction="left" delay={0.3} className="sticky top-32">
               <div className="relative group">
                 <div className="relative aspect-[16/10] rounded-[3rem] overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.5)]">
                   {gameplayImg?.imageUrl && (
@@ -245,7 +295,6 @@ export function AboutIFM() {
                     </div>
                   </div>
                 </div>
-                {/* Decorative Elements */}
                 <div className="absolute -top-6 -right-6 size-32 bg-primary/10 blur-3xl rounded-full -z-10 animate-pulse" />
                 <div className="absolute -bottom-6 -left-6 size-48 bg-blue-500/10 blur-3xl rounded-full -z-10 animate-pulse" style={{ animationDelay: '1s' }} />
               </div>

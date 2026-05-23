@@ -3,6 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const visionPillars = [
   {
@@ -32,33 +34,59 @@ const visionPillars = [
 ];
 
 export function VisionSection() {
+  const headerRef = useRef(null);
+  const isHeaderInView = useInView(headerRef, { once: true, margin: "-100px" });
+
   return (
-    <section id="vision" className="py-24 relative">
+    <section id="vision" className="py-24 relative overflow-hidden">
       <div className="container px-4 mx-auto">
         {/* Header matching screenshot */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20">
+        <div ref={headerRef} className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-20">
           <div className="max-w-2xl space-y-6">
             <div className="flex items-center gap-3">
-              <div className="h-[1px] w-6 bg-primary/40" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60">ABOUT IFM</span>
-              <div className="h-[1px] w-6 bg-primary/40" />
+              <motion.div 
+                initial={{ scaleX: 0, originX: 1, opacity: 0 }}
+                animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="h-[1px] w-6 bg-primary/40" 
+              />
+              <motion.span 
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={isHeaderInView ? { scale: 1, opacity: 1 } : {}}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/60"
+              >
+                ABOUT IFM
+              </motion.span>
+              <motion.div 
+                initial={{ scaleX: 0, originX: 0, opacity: 0 }}
+                animate={isHeaderInView ? { scaleX: 1, opacity: 1 } : {}}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="h-[1px] w-6 bg-primary/40" 
+              />
             </div>
-            <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
-              Vision, credibility, and <span className="text-primary">real ambition.</span>
-            </h2>
-            <p className="text-white/40 text-sm md:text-base font-medium max-w-lg leading-relaxed">
-              IFM is not a loose concept. It is a serious football gaming ecosystem with a defined structure.
-            </p>
+            <Reveal direction="right" delay={0.3}>
+              <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight text-white">
+                Vision, credibility, and <span className="text-primary">real ambition.</span>
+              </h2>
+            </Reveal>
+            <Reveal direction="right" delay={0.5}>
+              <p className="text-white/40 text-sm md:text-base font-medium max-w-lg leading-relaxed">
+                IFM is not a loose concept. It is a serious football gaming ecosystem with a defined structure.
+              </p>
+            </Reveal>
           </div>
-          <Button className="rounded-full px-8 py-6 bg-white/5 border border-white/10 hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
-            Meet The Project
-          </Button>
+          <Reveal direction="up" delay={0.7}>
+            <Button className="rounded-full px-8 py-6 bg-white/5 border border-white/10 hover:bg-white/10 text-[10px] font-bold uppercase tracking-[0.2em] transition-all">
+              Meet The Project
+            </Button>
+          </Reveal>
         </div>
 
         {/* Pillars matching screenshot layout and card style */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {visionPillars.map((pillar) => (
-            <Reveal key={pillar.id} delay={0.1}>
+          {visionPillars.map((pillar, idx) => (
+            <Reveal key={pillar.id} direction="right" delay={0.1 * idx} distance={40}>
               <div className={cn(
                 "p-8 rounded-[2rem] bg-[#0A0A0A]/60 backdrop-blur-sm border border-white/5 h-full flex flex-col space-y-6 transition-all hover:bg-white/[0.02]",
                 "border-l-4", pillar.borderColor
