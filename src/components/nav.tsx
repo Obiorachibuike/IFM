@@ -15,7 +15,7 @@ export function Nav() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Genesis", href: "/genesis" },
-    { name: "Game", href: "/#game" },
+    { name: "Game", href: "/game" },
     { name: "Token", href: "/#economy" },
     { name: "About", href: "/about" },
   ];
@@ -24,6 +24,7 @@ export function Nav() {
     if (href === "/" && pathname === "/") return true;
     if (href === "/about" && pathname === "/about") return true;
     if (href === "/genesis" && pathname === "/genesis") return true;
+    if (href === "/game" && pathname === "/game") return true;
     return false;
   };
 
