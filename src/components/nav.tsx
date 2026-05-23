@@ -14,8 +14,8 @@ export function Nav() {
 
   const navLinks = [
     { name: "Home", href: "/" },
+    { name: "Genesis", href: "/genesis" },
     { name: "Game", href: "/#game" },
-    { name: "Genesis", href: "/#genesis" },
     { name: "Token", href: "/#economy" },
     { name: "About", href: "/about" },
   ];
@@ -23,6 +23,7 @@ export function Nav() {
   const isActive = (href: string) => {
     if (href === "/" && pathname === "/") return true;
     if (href === "/about" && pathname === "/about") return true;
+    if (href === "/genesis" && pathname === "/genesis") return true;
     return false;
   };
 
@@ -62,12 +63,12 @@ export function Nav() {
         {/* Action Buttons */}
         <div className="flex items-center gap-3">
           <div className="hidden md:flex items-center gap-3">
-            <button 
-              onClick={openWaitlist}
+            <Link 
+              href="/genesis"
               className="px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all text-white"
             >
               Genesis
-            </button>
+            </Link>
             <button 
               onClick={openWaitlist}
               className="px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] bg-primary text-black rounded-full hover:bg-primary/90 transition-all shadow-[0_0_30px_rgba(232,139,23,0.3)]"
@@ -104,12 +105,13 @@ export function Nav() {
               </Link>
             ))}
             <div className="flex flex-col gap-3 pt-4 border-t border-white/5">
-              <button 
-                onClick={() => { openWaitlist(); setIsMobileMenuOpen(false); }}
-                className="w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] bg-white/5 border border-white/10 rounded-xl text-white"
+              <Link 
+                href="/genesis"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-4 text-center text-[10px] font-black uppercase tracking-[0.2em] bg-white/5 border border-white/10 rounded-xl text-white"
               >
                 Genesis
-              </button>
+              </Link>
               <button 
                 onClick={() => { openWaitlist(); setIsMobileMenuOpen(false); }}
                 className="w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] bg-primary text-black rounded-xl"
